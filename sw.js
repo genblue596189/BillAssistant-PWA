@@ -1,4 +1,4 @@
-const CACHE='bill-assistant-v3.5';
+const CACHE='bill-assistant-v3.6';
 const FILES=['./','./index.html','./app.js','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(FILES.map(p=>new Request(p,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await Promise.all((await caches.keys()).filter(k=>k.startsWith('bill-assistant-')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})()));
