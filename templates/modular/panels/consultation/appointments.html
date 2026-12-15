@@ -1,0 +1,1150 @@
+{% verbatim %}<div id="appointments" class="tab-content active">
+
+<button type="button" id="booking-home-alert-v62" hidden onclick="switchTab('online_booking')"><span id="booking-light-v62" aria-hidden="true">●</span> <span id="booking-home-text-v62"></span></button><style>
+body sidebar{display:none!important}
+body .main-container{width:100%;max-width:none;min-width:0;flex:1 1 auto}
+.main-container>header{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-block:8px;min-height:48px}
+.main-container>header .header-left{min-width:0}
+#actions15{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-left:auto}
+#actions15 button{white-space:nowrap;font:600 14px system-ui;min-height:38px;padding:7px 13px;border-radius:9px;cursor:pointer}
+#all490{background:#205749;color:#fff;border:1px solid #205749}
+#logout15{background:transparent;color:#85493a;border:1px solid #d9cfc4}
+#all490:hover{background:#123e35}
+#logout15:hover{background:#f9e7de}
+#clinicRefreshStatusV50:empty{display:none}
+#roomMenu490[data-full="true"]{width:min(900px,88vw);max-height:80dvh}
+#roomMenu490[data-full="true"] #roomOptions490{grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr))}
+#tools490>div:first-child{justify-content:flex-start}
+#roomOptions490 button{line-height:1.3}
+#tenant15{font:13px/1.6 system-ui;color:#596955;overflow-wrap:anywhere;margin-top:12px}
+@media(max-width:900px){.main-container>header{margin-inline:14px;padding:6px 0}#actions15 button{font-size:13px;padding:6px 9px}.main-container>header .header-left{flex:1 1 auto}}
+@media print{#actions15,#return13,#roomMenu490{display:none!important}}
+
+#tools490{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#tools490 button,#roomMenu490 button{border:1px solid #cdd9ca;background:#fffdf7;color:#22483e;border-radius:9px;padding:10px 14px;cursor:pointer;font:600 15px system-ui;min-height:44px}
+#tools490 button:hover,#roomMenu490 button:hover{background:#225849;color:white}
+#tools490 small{font:13px system-ui;color:#596955}
+#roomMenu490{width:min(490px,85vw);max-height:76dvh;background:#faf8f0;color:#21493f;border:0;border-radius:18px;padding:20px;box-shadow:0 14px 50px #152d2940}
+#roomMenu490::backdrop{background:#11272280}
+#roomMenu490 h2{font:600 21px/44px system-ui;margin:0 0 14px}
+#close490{float:right}
+#roomOptions490{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:9px;clear:both}
+#ward489 button[data-go]{position:relative}
+#ward489 button.more490{position:absolute;right:3px;top:3px;z-index:2;display:grid;place-items:center;color:#14382e;background:#fffef4f5;padding:0;min-height:0;width:42px;height:36px;border-radius:20px;box-shadow:0 1px 6px #31240f40;font:bold 15px system-ui}
+#ward489 button.more490:hover{background:#21493f;color:white}
+#ward489 .status490{position:absolute;top:5px;left:3px;background:#963f25;color:white;border-radius:12px;padding:5px 8px;font:600 clamp(12px,1.2cqw,16px) system-ui}
+#ward489 .status490:empty{display:none}
+#ward489 [data-go=waiting] b,#ward489 [data-go=inpatients] b{background:#245574}
+#ward489 [data-go=office]+.more490{display:none}
+@container(max-width:690px){
+#ward489 .plan{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:transparent;box-shadow:none}
+#ward489 img{grid-column:1/-1;height:auto}
+#ward489 .room{position:static;gap:3px;min-width:0}
+#ward489 button[data-go]{padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#174c45;color:white;min-height:46px}
+#ward489 button[data-go=emergencyV456]{background:#993e37}
+#ward489 button span{font-size:14px;box-shadow:none;padding:6px 2px;border:none;white-space:normal;background:transparent}
+#ward489 button.more490{position:static;flex:0 0 42px;align-self:center;height:42px}
+#ward489 .status490{position:static;margin-bottom:3px;padding:3px 6px}
+}
+@container(max-width:570px){#ward489 .plan{grid-template-columns:1fr}}
+@media print{#tools490,#roomMenu490{display:none!important}}
+</style>
+<div id="tools490"><div><button type="button" id="reg15">搜尋掛號</button><button type="button" id="warn13" hidden>備份提醒</button></div><button type="button" id="logo14" title="醫院設定・更換 Logo" aria-label="開啟醫院 Logo 設定"><img id="badge14" hidden alt="醫院 Logo"><span id="name14">醫院 Logo</span></button><div><button type="button" id="desk13">候診與掛號　<b id="wait13">—</b></button><button type="button" id="schedule13">今日預約　<b id="today13">—</b></button><button type="button" id="vaccines13">疫苗提醒</button></div></div>
+<dialog id="roomMenu490" aria-labelledby="roomTitle490"><button type="button" id="close490">關閉</button><h2 id="roomTitle490"></h2><div id="roomOptions490"></div><div id="tenant15" hidden></div></dialog>
+<style>
+#ward489 button[hidden],#ward489 [data-go=daily]+.more490{display:none!important}
+#roomOptions490 :is(label,p,strong){grid-column:1/-1;margin:3px 0;line-height:1.6}
+#roomOptions490 select{width:auto;background:white;color:#23483d;border:1px solid #c7d6c9;padding:10px;border-radius:9px;font-size:16px}
+#roomOptions490 p:empty{display:none}
+#ward489 [data-go=daily] span,#ward489 [data-go=office] span{padding-inline:.43em}
+#ward489 [data-go=queue] span{background:#315b83;color:white}
+#ward489 [data-go=online_booking] b{left:auto;right:43px}
+@container(max-width:690px){#ward489 [data-go=queue]{background:#315b83}#ward489 .room:nth-last-child(2){grid-column:1/-1}}
+</style>
+<style>
+#ward489{margin:10px auto 22px;max-width:1280px;color:#244b43;container-type:inline-size}
+#ward489 summary{cursor:pointer;font:600 16px/2.5 system-ui;letter-spacing:.08em}
+#ward489 .plan{position:relative;aspect-ratio:1672/941;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #44341416;background:#e6dcc9}
+#ward489 img{display:block;width:100%;height:100%;object-fit:cover}
+#ward489 .room{position:absolute;display:flex;align-items:stretch;gap:2px}
+#ward489 button{display:flex;align-items:flex-end;justify-content:center;flex:1;white-space:nowrap;background:transparent;border:0;box-shadow:none;border-radius:9px;padding:0 0 1cqw;margin:0;cursor:pointer;transition:background .16s;transform:none;min-width:0}
+#ward489 button:hover,#ward489 button:focus-visible{background:#fff8ce42;outline:3px solid #fff;outline-offset:-4px}
+#ward489 span{font:650 clamp(13px,1.58cqw,19px)/1.25 system-ui;color:#fff;background:#174c45f5;padding:.62em .85em;border-radius:10px;border:1px solid #ffffff95;box-shadow:0 2px 7px #251b1144}
+#ward489 button[data-go=emergencyV456] span{background:#993e37}
+#ward489 button:hover span,#ward489 button:focus-visible span{background:#fff;color:#16433e}
+#ward489 output{display:block;text-align:center;font:15px/2 system-ui}
+@container(max-width:690px){
+#ward489 .plan{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:5px;background:transparent;box-shadow:none}
+#ward489 img{grid-column:1/-1;height:auto}
+#ward489 .room{position:static;gap:4px}
+#ward489 button{padding:0}
+#ward489 span{width:100%;padding:13px 1px;font-size:13px;box-shadow:none}}
+@media print{#ward489{display:none!important}}
+</style><style>#appointments:not(.desk13) :is(#journalHomeGrid,#appointmentHistoryPanel,#posHomeV77,#familyHomeV74),
+#appointments:not(.desk13)>.journal-welcome,
+#appointments.desk13>:is(#ward489,#tools490),
+.main-container:has(#appointments.active:not(.desk13)) #return13,
+#ward489>summary{display:none!important}
+#appointments.desk13 .journal-welcome{margin:0!important;padding:4px 0!important;min-height:0!important;border:0!important;align-items:center}
+#appointments.desk13 .journal-welcome>div:first-child>:not(.journal-workflow),#appointments.desk13 .journal-welcome img{display:none!important}
+#appointments.desk13 .journal-workflow{margin:0;padding:6px 0;border:0}
+#return13{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;min-height:42px;border:0;border-radius:10px;background:#205749;color:white;font:600 15px system-ui;white-space:nowrap;cursor:pointer}
+#return13:hover{background:#123e35}
+#tools490{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin:12px auto;align-items:center}
+#tools490>div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#tools490>div:last-child{justify-content:flex-end}
+#tools490 .brand13{display:block;text-align:center;font:600 28px/1 Georgia,serif;color:#235548;letter-spacing:-1px}
+#tools490 .brand13 small{display:block;margin-top:6px;letter-spacing:.2em;font:600 13px system-ui;color:#596955}
+#tools490 button{padding:8px 12px;font-size:14px;min-height:42px}
+#tools490 #desk13{background:#205749;color:white;border-color:#205749}
+#tools490 b{font:700 15px system-ui}
+#tools490 #warn13{color:#90391f;background:#fff1de}
+#tools490 [hidden]{display:none!important}
+#ward489,#tools490{width:min(100%,max(900px,calc((100dvh - 185px)*1.776)));max-width:1440px}
+#ward489{margin:0 auto 10px}
+.main-container:has(#appointments.active:not(.desk13)){max-width:1600px;margin-inline:auto}
+.main-container:has(#appointments.active:not(.desk13))>header{min-height:48px;padding-block:7px}
+.main-container:has(#appointments.active:not(.desk13))>.content-area{padding-bottom:8px}
+#appointments:not(.desk13) #booking-home-alert-v62:not([hidden]){padding:6px 12px;margin:5px 0;font-size:14px}
+@media(max-width:1150px){#tools490{display:flex;flex-wrap:wrap;justify-content:center}#tools490 .brand13{order:-1;font-size:23px}#tools490 .brand13 small{font-size:11px}#tools490>div,#tools490>div:last-child{justify-content:center}#tools490 button{font-size:13px;padding:6px 9px}}
+@media print{#return13,#tools490,#ward489{display:none!important}}
+</style><style>#tools490,#ward489{box-sizing:border-box;width:min(100%,var(--homeWidth14,calc((100dvh - 155px)*1.776)));max-width:1420px}
+#tools490{margin:4px auto 6px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px}
+#tools490 button:not(#logo14){font-size:clamp(12px,1.58dvh,14px);padding:6px 9px;min-height:36px}
+#tools490 #logo14{display:grid;place-items:center;padding:3px 6px;background:white;border:1px solid #bacba7;width:clamp(92px,14dvh,142px);height:clamp(48px,8dvh,82px);border-radius:11px;box-shadow:0 2px 7px #43573412;overflow:hidden;color:#264a40;font-size:13px;line-height:1.3}
+#logo14 img{display:block;width:100%;height:100%;max-height:calc(clamp(48px,8dvh,82px) - 8px);object-fit:contain}
+#logo14 img[hidden],#logo14 span[hidden]{display:none!important}
+#ward489{margin:0 auto}
+#ward489 .floors14{position:absolute;inset:0;display:grid;grid-template-rows:343fr 290fr 308fr;pointer-events:none}
+#ward489 .floors14 i{display:block;background-image:var(--floorImage);background-repeat:no-repeat;background-size:100% 274.344%;background-position:center bottom}
+#ward489 .floors14 i:nth-child(2){background-size:100% 324.483%;background-position:50% 47.312%}
+#ward489 .floors14 i:last-child{background-size:100% 305.519%;background-position:center top}
+#ward489 button[data-go] span{font-size:clamp(12px,1.48cqw,18px);padding:.52em .66em}
+#ward489 button.more490{width:clamp(33px,3.5cqw,42px);height:clamp(30px,3cqw,36px)}
+#ward489 .status490{font-size:clamp(11px,1.16cqw,15px);padding:4px 7px}
+.main-container:has(#appointments.active:not(.desk13))>header{min-height:40px;padding-block:4px;gap:6px}
+.main-container:has(#appointments.active:not(.desk13))>header #genblueReleaseBadge{font:600 13px system-ui!important;white-space:nowrap}
+.main-container:has(#appointments.active:not(.desk13))>.content-area{padding-block:0;min-height:0}
+@container(max-width:690px){
+ #ward489 .floors14{position:relative;grid-column:1/-1;aspect-ratio:1672/941;width:100%}
+ #ward489 button[data-go] span{font-size:14px;padding:4px}
+ #ward489 button.more490{height:42px}
+ #ward489 .room{order:var(--rank14)}
+}
+@media(max-width:760px){#tools490{display:flex;flex-wrap:wrap}#tools490 #logo14{order:-1}#ward489,#tools490{width:100%}}
+@container(min-width:691px) and (max-width:900px){
+ #ward489 button[data-go] span{padding:.48em .35em;font-size:12px}
+ #ward489 .status490{font-size:10px;padding:3px 4px}
+ #ward489 [data-go=online_booking] b{right:34px}
+}
+</style><style>#ward489 .counter18{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:4px;padding-bottom:.7cqw;box-sizing:border-box}
+#ward489 .counter18 button[data-go]{padding:0;align-items:flex-end}
+#ward489 .counter18 button[data-go] span{font-size:clamp(12px,1.32cqw,17px);padding:.49em .46em}
+#ward489 .counter18 button[data-go=posShiftTabV77] span{background:#74492c;color:white}
+#ward489 .counter18 button[data-go=clock18] span{background:#315578;color:white}
+#ward489 .counter18 button[data-go=posTabV77] b{left:1px}
+@container(max-width:690px){#ward489 .counter18{grid-column:1/-1;grid-template-columns:1fr 1fr auto;grid-template-rows:auto auto}#ward489 .counter18 button[data-go]{align-items:center}#ward489 .counter18 .more490{grid-column:3;grid-row:1/3}#ward489 .counter18 button[data-go=posShiftTabV77]{background:#74492c}#ward489 .counter18 button[data-go=clock18]{background:#315578}}
+.clock18{box-sizing:border-box;width:min(660px,95vw);max-height:86dvh;overflow:auto;padding:22px;background:#fbfaf4;color:#244b43;border:0;border-radius:18px}
+.clock18::backdrop{background:#122a2c85}
+.clock18 h2,.clock18 h3{margin:8px 0 16px}
+.clock18 p{font:14px/1.5 system-ui;color:#53665d}
+.clock18 .exit18{float:right}
+.clock18 .bar18,.clock18 .punch18{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.clock18 .punch18{border-radius:12px;background:#e4eee8;padding:15px;justify-content:space-between}
+.clock18 .punch18 p{margin:5px 0 0}
+.clock18 select,.clock18 button,.clock18 input{font:600 15px system-ui;background:white;color:#245247;border:1px solid #c4d1ca;border-radius:9px;min-height:42px;padding:8px 12px;width:auto;cursor:pointer}
+.clock18 .punch18 button{background:#185948;color:white;padding:12px 20px}
+.clock18 table{width:100%;font:14px system-ui;border-collapse:collapse}
+.clock18 td,.clock18 th{padding:10px 5px;border-bottom:1px solid #ddd;text-align:left;white-space:normal}
+</style><section id="ward489" aria-label="院內導覽"><div class="plan"><div class="floors14" style="--floorImage:url('/assets/frontend/images/ward489.jpg')" role="img" aria-label="上層櫃台、候診與商品區，中層藥局、診療與急診，下層檢驗、影像、住院與辦公室"><i></i><i></i><i></i></div><div class="room" style="left:1%;--rank14:3;top:68%;width:21%;height:30%"><button type="button" data-go="lab_manager"><span>檢驗室</span></button><button type="button" data-go="rapid_tests"><span>快篩</span></button></div><div class="room" style="left:23%;--rank14:3;top:68%;width:24%;height:30%"><button type="button" data-go="diagnostic_exchange"><span>X 光影像中心</span></button></div><div class="room" style="left:49%;--rank14:3;top:68%;width:28%;height:30%"><button type="button" data-go="inpatients"><span>住院照護</span></button></div><div class="room" style="left:78%;--rank14:3;top:68%;width:21%;height:30%"><button type="button" data-go="office"><span>辦公室</span></button><button type="button" data-go="daily"><span>每日備份</span></button></div><div class="room" style="left:1%;--rank14:2;top:37%;width:31%;height:29%"><button type="button" data-go="pharmacy"><span>配藥室</span></button><button type="button" data-go="medicines"><span>藥品</span></button></div><div class="room" style="left:34%;--rank14:2;top:37%;width:31%;height:29%"><button type="button" data-go="medical"><span>診療室・看診</span></button></div><div class="room" style="left:67%;--rank14:2;top:37%;width:32%;height:29%"><button type="button" data-go="emergencyV456"><span>24H 急診</span></button></div><div class="room counter18" style="left:1%;--rank14:1;top:1%;width:29%;height:34%"><button type="button" data-go="register"><span>掛號</span></button><button type="button" data-go="posTabV77"><span>待收款</span></button><button type="button" data-go="posShiftTabV77"><span>上班與下班結算</span></button><button type="button" data-go="clock18"><span>員工打卡</span></button></div><div class="room" style="left:31%;--rank14:1;top:1%;width:39%;height:34%"><button type="button" data-go="waiting"><span>候診區</span></button><button type="button" data-go="queue"><span>智慧叫號</span></button><button type="button" data-go="online_booking"><span>線上預約</span></button></div><div class="room" style="left:72%;--rank14:1;top:1%;width:27%;height:34%"><button type="button" data-go="product_checkout"><span>商品銷售</span></button><button type="button" data-go="items"><span>庫存</span></button></div></div><output aria-live="polite"></output></section>
+<script>(()=>{
+const $=id=>document.getElementById(id),map=$('ward489'),preview=!!map.dataset.preview,dlg=$('roomMenu490'),panel=$('roomOptions490'),out=map.querySelector('output');
+const groups=[
+['檢驗室','血球與生化 lab_manager','快篩與抗原 rapid_tests','儀器與結果交換 diagnostic_exchange'],
+['X 光影像中心','檢驗／影像交換中心 diagnostic_exchange','綜合查詢 search_center'],
+['住院室','住院與照護 inpatients','床位看板 beds','櫃台待收款 posTabV77'],
+['辦公室','進階人事管理（加值） hr21','每日備份 daily','財務報表 reports','醫師看診與收入 doctor_statistics','綜合查詢 search_center','醫院與系統設定 clinic','人員與權限 staff_management','修改密碼 my_password','操作稽核 audit_logs','備份與還原 backup','品種圖片 breed_images','院內與客戶版本總覽 versions','系統更新 updates','院內備援管理 nas'],
+['藥局','配藥室 pharmacy','藥品管理 medicines','入庫登記與查詢 inventory_receipts','用藥申報與管制藥品 regulatory_reports'],
+['診療室','打開病歷看診 medical','疫苗管理 vaccines','檢驗 lab_manager','影像交換 diagnostic_exchange','歷史資料查詢 search_center'],
+['急診室','24小時急診 emergencyV456','飼主與寵物 owners_pets','住院照護 inpatients'],
+['接待櫃台','搜尋掛號 register','新增建檔 new','飼主與寵物 owners_pets','待收款 posTabV77','收費與付款 invoices','上班與下班結算 posShiftTabV77','員工打卡（加值） clock18','進階人事管理（加值） hr21','線上預約 online_booking'],
+['候診區','疫苗到期提醒 reminders','預約行程 schedule','智慧叫號 queue','候診名單 waiting','看診中 seeing','今日預約 today','全部名單 all','線上預約 online_booking','新增報到 checkin'],
+['商品區','商品銷售 product_checkout','商品與庫存 items','入庫登記與查詢 inventory_receipts','收費與付款 invoices']
+];
+const filters={waiting:'候診中',seeing:'診間看診中',today:'今日預約',all:'all'};
+const local={versions:'versions15',updates:'openCustomerUpdates',nas:'openNasControl',schedule:'journalScheduleToday',reminders:'homeVaccinesV74',queue:'journalHomeGrid',daily:'nav-backup',register:'globalSearchInput',new:'homeNewRegistrationV931',checkin:'journalAppointmentForm'};
+const target=k=>$(local[k]||(filters[k]?'journalHomeGrid':'nav-'+(k==='beds'?'inpatients':k)));
+const deskKeys15=new Set([...Object.keys(filters),'register','new','checkin','schedule','reminders','queue']);
+const visible15=n=>!!n&&!n.hidden&&!n.disabled&&n.getAttribute('aria-disabled')!=='true'&&getComputedStyle(n).display!=='none';
+function allowed(k){
+ if(k==='clock18'||k==='hr21')return preview||!!(CURRENT_USER?.id&&CURRENT_TENANT_ID);
+ if(preview)return true;
+ if(!deskKeys15.has(k))return visible15(target(k));
+ if(!visible15($('nav-appointments')))return false;
+ if(k==='register'||filters[k]||k==='queue')return !!target(k);
+ return visible15(target(k));
+}
+document.body.append(dlg);
+function full15(full){
+ dlg.dataset.full=String(full);
+ const tenant=$('tenant15');tenant.hidden=!full;
+ tenant.textContent=full?($('currentTenantBadge')?.textContent||''):'';
+}
+function menu(i){
+ full15(i<0);
+ const list=i<0?[7,8,5,4,2,6,0,1,9,3].flatMap(idx=>groups[idx].slice(1)):groups[i].slice(1);
+ $('roomTitle490').textContent=i<0?'全部功能':groups[i][0];
+ panel.replaceChildren();
+ const seen=new Set();
+ for(const entry of list){
+  const [label,key]=entry.split(' ');
+  if(seen.has(key)||!allowed(key))continue;
+  seen.add(key);
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{dlg.close();go(key,label)};panel.append(b);
+ }
+ if(!seen.size)panel.textContent='此帳號目前沒有可用項目。';
+ dlg.showModal();
+}
+function quick(key){
+ full15(false);
+ const call=key==='queue',bar=()=>document.querySelector('.queue-toolbar-v4642');
+ const ready=()=>{const n=bar();return n&&!n.hidden&&n.querySelector('select')};
+ const add=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;panel.append(n);return n};
+ const action=(text,fn)=>{const b=add('button',text);b.type='button';b.onclick=fn};
+ panel.replaceChildren();$('roomTitle490').textContent=call?'智慧叫號':'每日備份';
+ if(call){
+  const source=preview?null:ready();
+  if(!preview&&!source)add('p','叫號工具尚未就緒，請確認連線或模組開通狀態。');
+  else{
+   const label=add('label','診間　'),sel=document.createElement('select');sel.setAttribute('aria-label','選擇叫號診間');
+   for(const v of preview?['第一診間','第二診間','第三診間','第四診間','第五診間','第六診間','診間']:Array.from(source.options,o=>o.value)){
+    const o=document.createElement('option');o.value=o.textContent=v;sel.append(o)
+   }
+   label.append(sel);sel.value=source?source.value:'第一診間';
+   const sync=()=>{if(preview)return true;if(!ready()||ready()!==source){msg.textContent='叫號狀態已變更，請重新開啟。';return false}source.value=sel.value;return true};
+   sel.onchange=sync;
+   for(const title of ['開啟電視看板','更新叫號'])action(title,()=>{
+    if(!sync())return;
+    if(preview){msg.textContent='預覽 · '+sel.value+' · '+title;return}
+    const b=Array.from(bar().querySelectorAll('button')).find(n=>n.textContent.trim()===title);
+    if(!b||b.disabled){msg.textContent='目前無法使用，請稍後再試。';return}
+    b.click();if(title==='更新叫號')msg.textContent='已要求更新，請查看候診名單。';
+   });
+   if(!preview&&Array.from(bar().querySelectorAll('button')).some(b=>b.textContent==='電視看板設定'))action('電視看板設定',()=>{
+    const button=Array.from(bar()?.querySelectorAll('button')||[]).find(b=>b.textContent==='電視看板設定');
+    if(!ready()||!button){msg.textContent='請重新開啟智慧叫號';return}dlg.close();button.click()
+   });
+   const msg=add('p','');msg.setAttribute('role','status');
+   action('查看候診名單',()=>{dlg.close();go('waiting','候診名單')});
+  }
+ }else{
+  add('strong','院內定時加密備份');
+  const info=add('p',''),last=add('p','');
+  const paint=()=>{const ok=allowed('backup')&&$('sb-home')&&!$('sb-home').hidden;
+   info.textContent=preview?'示例 · 每天 21:30 備份已就緒':ok?txt('sb-home-summary'):'請至備份設定查看狀態';
+   last.textContent=preview?'示例 · 最近完成時間 21:32':ok?txt('sb-home-last'):'';
+  };
+  paint();
+  if(!preview&&$('sb-home')){const watcher=new MutationObserver(paint);watcher.observe($('sb-home'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});dlg.addEventListener('close',()=>watcher.disconnect(),{once:true})}
+  action('備份設定',()=>{dlg.close();go('backup','院內定時加密備份設定');if(!preview&&allowed('backup'))requestAnimationFrame(()=>{if($('backup').classList.contains('active')&&!$('sb-panel')?.hidden)$('sb-panel')?.scrollIntoView({block:'start'})})});
+ }
+ dlg.showModal();
+}
+function staffClock18(){
+ const actor=preview?'demo':CURRENT_USER?.id,tenant=preview?'demo':CURRENT_TENANT_ID;
+ if(!actor||!tenant)return;
+ const box=document.createElement('dialog');box.className='clock18';box.setAttribute('aria-label','員工打卡');
+ function node(parent,tag,text,fn){
+  const n=document.createElement(tag);n.textContent=text;
+  if(fn){n.type='button';n.onclick=fn}
+  parent.append(n);return n
+ }
+ const close=node(box,'button','關閉',()=>box.close());close.className='exit18';
+ node(box,'h2',preview?'員工打卡 · 模擬':'員工打卡');
+ const message=node(box,'p','');message.setAttribute('role','status');
+ const content=node(box,'section','');
+ document.body.append(box);
+ let busy=false,last=null;
+ box.addEventListener('close',()=>box.remove(),{once:true});
+ box.showModal();
+ const current=()=>box.open&&(preview||(actor===CURRENT_USER?.id&&tenant===CURRENT_TENANT_ID));
+ const format=v=>new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(v));
+ const local=v=>v?new Date(Date.parse(v)+28800000).toISOString().slice(0,16):'';
+ const full=v=>local(v).replace('T',' ');
+ async function call(p_data){
+  if(!current())throw Error('登入已變更');
+  let timer,result;
+  try{
+   result=await Promise.race([_supabase.rpc('staff_attendance_v4824',{p_actor:actor,p_tenant:tenant,p_data}),
+    new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('連線逾時，請先核對紀錄。')),15000)})]);
+  }finally{clearTimeout(timer)}
+  const {data,error}=result;
+  if(!current())throw Error('登入已變更');
+  if(error||data?.error)throw Error(error?.message||data.error);
+  return data
+ }
+ let people=[];
+ async function shared(){
+  if(busy)return;
+  busy=true;content.replaceChildren();message.textContent='正在讀取本院員工…';
+  try{
+   people=await call({action:'people'});
+   message.textContent='共用電腦 · 打卡後會清空姓名和 PIN，原登入帳號維持不變。';
+   const card=node(content,'div','');card.className='punch18';
+   const who=node(card,'select','');who.setAttribute('aria-label','員工姓名');
+   who.add(new Option('請選擇員工',''));for(const p of people)who.add(new Option(p.name,p.id));
+   const pin=node(card,'input','');pin.type='password';pin.inputMode='numeric';pin.maxLength=6;pin.placeholder='六位數 PIN';pin.autocomplete='off';pin.style.width='135px';
+   who.onchange=()=>{pin.value='';pin.focus()};
+   let expiry;
+   pin.oninput=()=>{clearTimeout(expiry);expiry=setTimeout(()=>{pin.value=''},30000)};
+   box.addEventListener('close',()=>clearTimeout(expiry),{once:true});
+   async function submit(action,label){
+    if(busy)return;
+    const employee=who.value,secret=pin.value;
+    if(!employee||!/^\d{6}$/.test(secret)){message.textContent='請選擇員工並輸入六位數 PIN';return}
+    pin.value='';
+    if(!confirm(who.selectedOptions[0].text+' · 確認'+label+'？'))return;
+    busy=true;who.disabled=pin.disabled=true;message.textContent='處理中…';
+    try{message.textContent=(await call({action,employee,pin:secret})).ok;who.value=''}
+    catch(e){message.textContent=e.message+'。若連線中斷請先核對紀錄。'}
+    finally{busy=false;who.disabled=pin.disabled=false}
+   }
+   const bar=node(content,'p','');bar.className='bar18';
+   for(const [op,label] of [['in','上班打卡'],['out','下班打卡']])node(card,'button',label,()=>submit(op,label));
+   node(bar,'button','目前帳號 · 查詢出勤',()=>{if(!busy)load()});
+   if(CURRENT_PROFILE?.role==='admin')node(bar,'button','設定／重設所選員工 PIN',()=>submit('reset','設定新 PIN'));
+  }catch(e){message.textContent=e.message;node(content,'button','重試',shared);node(content,'button','目前帳號',()=>load())}
+  finally{busy=false}
+ }
+ function report(rows,month,team,parent){
+  const filter=node(parent,'select','');filter.setAttribute('aria-label','篩選員工');
+  if(team)filter.add(new Option('全院員工',''));
+  const options=new Map(people.filter(p=>team||p.id===actor).map(p=>[p.id,p.name]));
+  for(const r of rows)if(!options.has(r.uid))options.set(r.uid,r.name);
+  for(const [id,name] of options)filter.add(new Option(name,id));
+  const panel=node(parent,'div','');
+  function edit(r={}){
+   const form=node(panel,'form','');form.className='punch18';
+   node(form,'strong',(r.id?'更正':'補登')+' · '+filter.selectedOptions[0].text);
+   function field(label,type,value){
+    const i=node(node(form,'label',label),'input','');i.type=type;i.required=true;i.value=value;return i
+   }
+   const x=field('上班','datetime-local',local(r.start)),y=field('下班','datetime-local',local(r.finish)),why=field('原因','text','');
+   why.maxLength=200;
+   const save=node(form,'button','儲存');save.type='submit';node(form,'button','取消',()=>form.remove());
+   form.onsubmit=async e=>{
+    e.preventDefault();if(busy)return;
+    if(x.value.slice(0,7)!==month||x.value>=y.value||!why.value.trim()){alert('請核對上班月份、起訖與原因');return}
+    const time=(v,old)=>old&&local(old)===v?old:v+':00+08:00';
+    busy=true;save.disabled=true;
+    try{
+     const result=await call({action:'correct',employee:filter.value,id:r.id,oldStart:r.start,oldEnd:r.finish,start:time(x.value,r.start),finish:time(y.value,r.finish),reason:why.value.trim()});
+     busy=false;alert(result.ok);await load('read',month,team)
+    }catch(e){alert(e.message);save.disabled=false}finally{busy=false}
+   };
+   form.scrollIntoView?.({block:'nearest'})
+  }
+  function draw(){
+   panel.replaceChildren();
+   const list=rows.filter(r=>!filter.value||r.uid===filter.value);
+   const title='出勤紀錄 · '+month+' · '+(filter.selectedOptions[0]?.text||'本人');
+   const mins=Math.floor(list.reduce((s,r)=>s+(r.finish?Date.parse(r.finish)-Date.parse(r.start):0),0)/60000);
+   const summary='在班 '+Math.floor(mins/60)+' 時 '+mins%60+' 分（未扣休息） · 未下班 '+list.filter(r=>!r.finish).length+' 筆未計入';
+   node(panel,'p',summary);
+   const bar=node(panel,'div','');bar.className='bar18';
+   const grid=[['員工','上班','下班','在班分鐘','更正次數'],...list.map(r=>[options.get(r.uid),full(r.start),full(r.finish)||'尚未下班',r.finish?Math.floor((Date.parse(r.finish)-Date.parse(r.start))/60000):'—',(r.history||[]).filter(h=>h.action==='correct').length])];
+   node(bar,'button','匯出 CSV',()=>{
+    const csv=[[title],[summary],...grid].map(row=>row.map(v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n');
+    const link=document.createElement('a');link.download='出勤-'+month+'.csv';link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+   });
+   node(bar,'button','列印月報',()=>{
+    const w=window.open('','_blank');if(!w)return alert('請允許列印視窗');
+    w.opener=null;w.document.title=title;const b=w.document.body;
+    node(b,'style','@page{size:A4;margin:12mm}body{font:10pt system-ui}table{width:100%;border-collapse:collapse}td,th{padding:3px;border-bottom:1px solid #aaa;text-align:left}tr{break-inside:avoid}');
+    node(b,'h2',title);node(b,'p',summary);const table=node(b,'table','');
+    grid.forEach((line,i)=>{const tr=node(table,'tr','');for(const v of line)node(tr,i?'td':'th',v)});
+    node(b,'p','員工簽名 ______________　　 主管核對 ______________');w.focus();w.print()
+   });
+   const manage=team&&filter.value&&people.some(p=>p.id===filter.value);
+   function openEdit(r){panel.querySelector('form')?.remove();edit(r)}
+   if(manage)node(bar,'button','補登上下班',()=>openEdit({}));
+   else if(team)node(panel,'p','選擇一位在職員工即可補登或更正。');
+   const table=node(panel,'table','');
+   grid.forEach((line,i)=>{
+    const tr=node(table,'tr','');for(const v of line)node(tr,i?'td':'th',v);
+    if(!i)return;
+    const r=list[i-1];if(!r.finish)tr.style.color='#ae2525';
+    if(manage)node(node(tr,'td',''),'button','更正',()=>openEdit(r));
+    const changes=(r.history||[]).filter(h=>h.action==='correct');
+    if(changes.length){
+     const td=node(node(table,'tr',''),'td','');td.colSpan=6;
+     const details=node(td,'details','');node(details,'summary','更正紀錄');
+     for(const h of changes)node(details,'p',full(h.at)+' · '+(options.get(h.actor)||h.actor)+' · '+h.reason+' · 原 '+h.before.map(full).join(' ～ ')+' → '+h.after.map(full).join(' ～ '))
+    }
+   })
+  }
+  filter.onchange=draw;draw()
+ }
+ async function load(action='read',month=null,team=false){
+  if(!current()||busy)return;
+  busy=true;content.replaceChildren();message.textContent=action==='read'?'正在讀取出勤紀錄…':'正在確認打卡…';
+  try{
+   const args={p_action:action,p_month:month,p_team:team,p_last:last,p_actor:actor,p_tenant:tenant};
+   let timer22,result22;
+   try{
+    result22=preview?demoClock18(args):await Promise.race([_supabase.rpc('staff_clock_v4818',args),new Promise((_,reject)=>{timer22=setTimeout(()=>reject(Error('連線超過 15 秒，請重新查詢，勿重複打卡。')),15000)})]);
+   }finally{clearTimeout(timer22)}
+   const {data,error}=result22;
+   if(!current())return;
+   if(error)throw Error(error.message);
+   if(data?.actor!==actor||data?.tenant!==tenant||data.team!==team||!Array.isArray(data.rows))throw Error('帳號或資料不符');
+   last=data.last;
+   message.textContent=action==='in'?'上班打卡完成':action==='out'?'下班打卡完成':'台灣時間 · 按上班日期歸入月份';
+   const card=node(content,'div','');card.className='punch18';
+   const identity=node(card,'div','');node(identity,'strong',data.name);
+   node(identity,'p',data.active?'上班中　'+format(data.active)+' 起':'目前未上班');
+   if(!preview)node(card,'button','返回選人打卡',shared);
+   const bar=node(content,'div','');bar.className='bar18';
+   const date=node(bar,'input','');date.type='month';date.value=data.month;date.setAttribute('aria-label','查詢月份');
+   node(bar,'button','本人紀錄',()=>load('read',date.value||null,false));
+   if(data.admin)node(bar,'button','全院紀錄',()=>load('read',date.value||null,true));
+   node(content,'h3',(team?'全院':'本人')+' · '+data.month);
+   report(data.rows,data.month,team,content);
+  }catch(e){
+   if(!current())return;
+   content.replaceChildren();message.textContent=(action==='read'?'查詢未完成。':'打卡結果未確認，請先查詢紀錄。')+e.message;
+   node(content,'button','重新查詢',()=>load('read',action==='read'?month:null,action==='read'&&team));
+   if(team)node(content,'button','本人紀錄',()=>load());
+  }finally{busy=false}
+ }
+ if(preview)void load();else void shared();
+}
+
+function hr21(){
+ const a=CURRENT_USER.id,t=CURRENT_TENANT_ID,d=document.createElement('dialog');
+ d.className='hr21';d.setAttribute('aria-label','進階人事管理');
+ d.innerHTML=`<style>
+ .hr21{width:min(870px,94vw);max-height:88dvh;box-sizing:border-box;border:none;border-radius:20px;padding:24px;background:#faf8f1;color:#17463e;overflow:auto}
+ .hr21::backdrop{background:#102e2e77}.hr21 header,.hr21 form,.hr21 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+ .hr21 header{justify-content:space-between;font-size:21px}.hr21 article{padding:14px;background:white;border-radius:14px;margin:12px 0}
+ .hr21 label{display:grid;gap:5px;font-size:14px}.hr21 input,.hr21 select,.hr21 button{width:auto;max-width:100%;min-height:38px;padding:6px 10px;border-radius:9px;border:1px solid #ced9ce;background:white;color:#16473e;font:inherit;box-sizing:border-box}
+ .hr21 button{background:#185f54;color:white;cursor:pointer}.hr21 button:disabled{opacity:.6}.hr21 p{margin:9px 0}.hr21 form{align-items:end}.hr21 input[type=number]{width:120px}
+ .hr21 .line{border-bottom:1px solid #eee;padding:10px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+ .hr21 .line span{flex:1;min-width:220px}.hr21 summary{cursor:pointer;font-weight:600}
+ .hr21 .scroll25{overflow:auto;margin:10px 0}
+ .hr21 table{width:100%;border-collapse:collapse;font-size:14px}
+ .hr21 td,.hr21 th{border-bottom:1px solid #dce6df;padding:7px 5px;text-align:left;white-space:nowrap}
+ .hr21 th,.hr21 .result25{background:#e6f2eb}.hr21 .result25{padding:12px;font-weight:700}
+ .hr21 .warn25{color:#ac2525}.hr21 details{margin:10px 0}
+ .hr21 .check25,.hr21 .weekdays25 label{display:flex;align-items:center;gap:5px}
+ .hr21 input[type=checkbox]{appearance:auto;width:19px;height:19px;min-height:19px;padding:0;margin:4px}
+ .hr21 .bar{align-items:end}.hr21 .weekdays25{width:100%;align-items:center}
+ .hr21 form,.hr21 .bar{margin:12px 0}.hr21 button{min-height:40px}
+ .hr21 .profile25>article{background:#f5f9f7;padding:12px}
+ .hr21 .grid26{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-width:590px;text-align:center;margin:8px 0}
+ .hr21 .grid26 button{display:flex;align-items:flex-start;flex-direction:column;gap:3px;min-height:64px;padding:6px;color:#17463e;border:1px solid #d4e3da;background:#f4f8f5;text-align:left}
+ .hr21 .grid26 button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #087668;background:#ddf1e9}
+ .hr21 .grid26 small{font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+ .hr21 .clinic{color:#ac2525}.hr21 .off{color:#5241a1}.hr21 .pick26{font-weight:bold}
+ .hr21 [hidden]{display:none!important}
+ </style><header><strong>進階人事管理</strong><button type="button">關閉</button></header>
+ <p role="status"></p><section hidden><div class="bar"><label>月份<input type="month"></label><label>員工<select></select></label><button>重新讀取</button></div>
+ <article class="profile25" hidden></article><article class="calendar26"></article><article class="overview25"><strong></strong><p>台灣時間，跨夜歸開始日。分段班請分筆建立，排班時數含班內休息。</p>
+ <details><summary>查看打卡明細</summary><div></div></details></article>
+ <article><form><label>項目<select name="kind"></select></label><label>開始日期<input type="date" required name="day"></label><label>開始<input type="time" required name="from" value="09:00"></label><label>結束<input type="time" required name="to" value="18:00"></label>
+ <label><input type="checkbox" name="next">隔日結束</label><label>班別或假別<input name="label" maxlength="40" placeholder="例如 早班、特休"></label><button>送出</button></form><div class="events"></div></article>
+ <article class="salary" hidden></article></section>`;
+ document.body.append(d);const q=s=>d.querySelector(s),msg=q('[role=status]'),month=q('[type=month]'),person=q('select'),form=q('form'),kind=form.elements.kind;
+ const dirty25=new Set();let selected25=a,month25='';
+ function discard25(action){return ![...dirty25].some(k=>k!==action)||confirm('有尚未儲存的聘僱或薪資修改，確定捨棄？')}
+ d.oncancel=e=>{if(!discard25())e.preventDefault()};
+ q('header button').onclick=()=>{if(discard25())d.close()};d.onclose=()=>d.remove();d.showModal();
+ const today=new Date(Date.now()+28800000).toISOString().slice(0,10);
+ month.value=today.slice(0,7);form.elements.day.value=today;
+ const names={shift:'排班',leave:'請假',extra:'加班'},states={pending:'待審',approved:'已核准',rejected:'已退回',cancelled:'已撤回'};
+ const fmt=x=>new Date(Date.parse(x)+28800000).toISOString().slice(5,16).replace('T',' ');
+ let busy=false,seq=0;
+ let selectedDay26="";
+ function calendar26(r,u,m,action){
+  const host=q('.calendar26');host.replaceChildren();
+  if(!r.calendar){host.textContent='請先完成 0027 出勤日曆更新。';return}
+  const {rules,closed,weekly}=r.calendar,days=r.calendarDays||[],conflicts=r.conflicts||[];
+  const labels={closed:'臨時休診',weekly:'每週固定休診',holiday:'國定假日休診',open:'特別營業日',off:'個人排休',sync:'跟隨預約未開放星期'};
+  const who=person.selectedOptions[0].text,first=m+'-01',last=new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).toISOString().slice(0,10);
+  const stamp=x=>new Date(Date.parse(x)+28800000).toISOString(),time=x=>stamp(x).slice(11,16);
+  const duty=e=>e.label?.startsWith('特殊值班｜');
+  const shifts=r.events.filter(e=>e.kind==='shift'&&e.state==='approved');
+  const minutes=e=>r.planned?.[e.id]??(Date.parse(e.end)-Date.parse(e.start))/60000;
+  const hours=v=>(v/60).toFixed(2);
+  const attendance=new Set(shifts.filter(e=>minutes(e)>0).map(e=>stamp(e.start).slice(0,10)));
+  function add(parent,tag,text='',cls=''){const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el}
+  function button(parent,text,click){const b=add(parent,'button',text);b.type='button';b.onclick=click;return b}
+  function input(parent,title,type,value){const label=add(parent,'label',title);const node=add(label,'input');node.type=type;node.value=value;return node}
+  const total='應出勤 '+attendance.size+' 天 ／ '+hours(shifts.reduce((s,e)=>s+minutes(e),0))+' h　含特殊值班 '+hours(shifts.filter(duty).reduce((s,e)=>s+minutes(e),0))+' h';
+  add(host,'strong',total);
+  if(!shifts.length)add(host,'p','本月尚無有效班次，請先建立固定班或單筆排班。');
+  if(conflicts.length)add(host,'p','有 '+conflicts.length+' 筆既有班次與休診或排休重疊。應出勤已扣重疊時段，請核對下方紅字班次並撤回重排，或改排特殊值班。','warn25');
+  const box=add(host,'details');add(box,'summary','全院休診日曆與個人排休　·　'+who);
+  box.open=['rule','remove_rule','batch','booking26'].includes(action);
+  add(box,'p','全院休診 '+days.filter(j=>j.clinic.length).length+' 日　個人排休 '+days.filter(j=>j.off.length).length+' 日（含部分時段）　特殊值班 '+shifts.filter(duty).length+' 班');
+  if(r.calendar.hours){
+   const hs=r.calendar.hours;
+   const viewer=add(box,'p');
+   viewer.id='hoursView27';
+   viewer.style.color='#176357'
+  }
+  const outer=add(box,'div','','scroll25'),grid=add(outer,'div','','grid26');
+  for(const t of '一二三四五六日')add(grid,'b',t);
+  for(let i=0;i<(new Date(first+'T00:00:00Z').getUTCDay()+6)%7;i++)add(grid,'span');
+  let picked=selectedDay26.startsWith(m)?selectedDay26:(today.startsWith(m)?today:first);
+  const note=add(box,'p','','pick26'),buttons=new Map();
+  const choose=k=>{
+   picked=selectedDay26=k;
+   for(const [day,b] of buttons)b.setAttribute('aria-pressed',String(day===k));
+   const spans=shifts.filter(e=>stamp(e.start).slice(0,10)===k).map(e=>(duty(e)?'特殊值班':'班')+' '+time(e.start)+'–'+(stamp(e.end).slice(0,10)===k?'':'翌日')+time(e.end));
+   note.textContent=k+'　'+(spans.join('、')||'未排班')+(closed.includes(k)?'　線上預約已整日關閉':'');
+   const viewer=box.querySelector('#hoursView27');
+   if(viewer){
+    const hs=r.calendar.hours,key=Object.keys(hs.weekly).sort().reverse().find(v=>v<=k),cfg=hs.weekly[key],slots=hs.special[k]??cfg?.days[new Date(k+'T00:00Z').getUTCDay()];
+    viewer.textContent='醫院看診 '+(slots?slots.map(v=>v.join('–')).join('、')||'全天休診':'未設定')+(cfg?.attendance===false?'（不套用至排班）':'')+(cfg?.booking===false?' · 預約休診未連動':'')
+   }
+   form.elements.day.value=k;
+   if(r.admin){start.value=k;setEnd();sync.textContent=closed.includes(k)?'解除當日預約休診':'同步關閉當日線上預約';sync.disabled=k<today}
+  };
+  for(let i=1;i<=+last.slice(-2);i++){
+   const k=m+'-'+String(i).padStart(2,'0'),day=days.find(j=>j.day===k),ss=shifts.filter(e=>stamp(e.start).slice(0,10)===k);
+   const b=button(grid,'',()=>choose(k));buttons.set(k,b);add(b,'b',i);
+   if(rules.some(v=>v.type==='open'&&v.start<=k&&v.until>=k))add(b,'small','特別營業');
+   for(const [key,name] of [['clinic','休診'],['off','排休']])for(const [x,y] of day?.[key]||[]){
+    const end=stamp(y).slice(0,10)===k?time(y):'24:00';
+    add(b,'small',name+(time(x)==='00:00'&&end==='24:00'?'':' '+time(x)+'–'+end),key)
+   }
+   if(ss.length)add(b,'small',(ss.some(duty)?'值班':'出勤')+' '+hours(ss.reduce((n,e)=>n+minutes(e),0))+' h');
+   if(ss.some(e=>conflicts.includes(e.id)))add(b,'small','班次衝突','clinic');
+  }
+  add(box,'p','點日期可帶入排班。依已核准班次統計，休診與排休重疊只扣一次。單段一般班扣預設休息，分段、休診截短班及特殊值班按有效時段計算。實際打卡與薪資另行核對。');
+  let start,end,typ,sync;
+  function setEnd(){end.value=['weekly','sync'].includes(typ.value)?'2099-12-31':start.value;end.min=start.value}
+  if(r.admin){
+   const plan=add(box,'form');
+   typ=add(add(plan,'label','規則'),'select');
+   for(const [key,val] of Object.entries(labels))typ.add(new Option(val,key));
+   start=input(plan,'開始日期','date',picked);start.min=first;start.max=last;start.required=true;
+   end=input(plan,'結束日期（含）','date',picked);end.max='2099-12-31';end.required=true;
+   const span=add(add(plan,'label','時段'),'select');
+   for(const v of ['整天','自訂時段'])span.add(new Option(v,v));
+   const x=input(plan,'開始','time','09:00'),y=input(plan,'結束','time','12:00'),why=input(plan,'說明（選填）','text','');why.maxLength=50;
+   const weekdays=add(plan,'div','','bar weekdays25');
+   for(const i of [1,2,3,4,5,6,0]){const c=input(weekdays,'日一二三四五六'[i],'checkbox',i);c.checked=false}
+   const save=add(plan,'button','新增規則');save.type='submit';
+   span.onchange=()=>{x.parentNode.hidden=y.parentNode.hidden=span.selectedIndex===0};
+   typ.onchange=()=>{
+    weekdays.hidden=typ.value!=='weekly';span.parentNode.hidden=['open','sync'].includes(typ.value);
+    if(span.parentNode.hidden)span.selectedIndex=0;
+    span.onchange();setEnd();save.textContent=typ.value==='off'?'新增個人排休':'新增全院規則'
+   };
+   start.onchange=setEnd;typ.onchange();
+   plan.onsubmit=ev=>{
+    ev.preventDefault();const list=[...weekdays.querySelectorAll('input:checked')].map(i=>+i.value);
+    const value={type:typ.value,start:start.value,until:end.value,from:span.selectedIndex?x.value:'00:00',to:span.selectedIndex?y.value:'24:00',days:typ.value==='weekly'?list:[],label:why.value.trim()};
+    if(typ.value==='weekly'&&!list.length)return alert('請選星期');
+    if(!value.from||!value.to||value.from>=value.to)return alert('請核對時間，跨日休診請分兩日設定');
+    if(confirm((typ.value==='off'?who:'全院')+' · '+labels[value.type]+' '+value.start+' 至 '+value.until+' '+value.from+'–'+value.to+'？只調整考勤，不改對外預約。'))request('rule',{value,revision:r.revision})
+   };
+   add(box,'p','每週規則可調整結束日。特別營業日解除當天全院休診，個人排休仍有效。國定假日請依院方營業決定自行登錄。');
+   const link=add(box,'details');add(link,'summary','線上預約同步　·　整日休診自動帶入');
+   add(link,'p','是否影響考勤依醫院看診時間設定。預約整日休診 '+(closed.filter(k=>k.startsWith(m)).join('、')||'本月無')+'。重新讀取即更新。單一關閉或額滿時段不當作休診。');
+   add(link,'p','預約每週開放 '+(weekly.map(w=>'週'+'日一二三四五六'[w.dow]+' '+w.start+'–'+w.end).join('、')||'未啟用')+'。可新增「跟隨預約未開放星期」，未啟用週表時不套用。');
+   add(link,'p','以下操作只異動所選日期的線上整日開關，既有預約保留。解除後仍依預約時段設定開放，考勤其他規則仍有效。');
+   sync=button(link,'',()=>{const closedNow=closed.includes(picked);if(confirm(picked+(closedNow?' 解除整日預約休診？':' 停止整日新預約？')+'既有預約不取消。'))request('booking26',{day:picked,closed:!closedNow})});
+  }
+  choose(picked);
+  const list=add(box,'details');add(list,'summary','本月適用規則（'+rules.filter(v=>v.start<=last).length+'）');
+  for(const v of rules.filter(v=>v.start<=last)){
+   const line=add(list,'div','','line');
+   add(line,'span',[labels[v.type],v.type==='weekly'?'週'+v.days.map(i=>'日一二三四五六'[i]).join('、'):'',v.start+' 至 '+v.until,v.from+'–'+v.to,v.label].filter(Boolean).join('　'));
+   if(r.admin)button(line,'撤銷規則',()=>{if(confirm('撤銷這整筆規則（含其他適用月份）？已排班次及打卡會保留。'))request('remove_rule',{id:v.id,revision:r.revision})})
+  }
+ }
+ function payroll25(r,u,m){
+  const area=q('.profile25'),pay=q('.salary');
+  area.replaceChildren();pay.replaceChildren();area.hidden=pay.hidden=!r.admin;
+  if(!r.admin)return;
+  selected25=u;month25=m;dirty25.clear();
+  area.oninput=e=>dirty25.add(e.target.closest('form')===area.querySelector('form')?'profile':'slip');
+  pay.oninput=e=>{if(e.target.type!=='checkbox')dirty25.add('slip')};
+  const employee=person.selectedOptions[0].text;
+  const first=m+'-01',last=new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).toISOString().slice(0,10);
+  const date=x=>new Date(Date.parse(x)+28800000).toISOString().slice(0,10);
+  const stamp=x=>new Date(Date.parse(x)+28800000).toISOString().slice(0,16).replace('T',' ');
+  const match=day=>r.profiles.find(h=>h.effective<=day)?.payload;
+  const active=(v,day)=>v&&v.status==='在職'&&day>=v.hire&&(!v.exit||day<=v.exit);
+  const current=match(last);
+  function el(parent,tag,text='',cls=''){
+   const e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e
+  }
+  function btn(p,text,fn){const b=el(p,'button',text);b.type='button';b.onclick=fn;return b}
+  function detail(p,text){const e=el(p,'details');el(e,'summary',text);return e}
+  function field(p,title,key,type,value,max){
+   const l=el(p,'label',title),e=el(l,Array.isArray(type)?'select':'input');e.name=key;
+   if(Array.isArray(type))for(const x of type)e.add(new Option(x,x));
+   else e.type=type;
+   e.required=key!=='exit'&&key!=='note';
+   if(type==='number'){e.min=0;e.step='0.01';e.max=max||99999999}
+   if(type==='text')e.maxLength=max||40;
+   e.value=value??'';return e
+  }
+  function table(p,heads){
+   const wrap=el(p,'div','','scroll25'),t=el(wrap,'table'),tr=el(t,'tr');
+   for(const v of heads)el(tr,'th',v);
+   return cells=>{const line=el(t,'tr');return cells.map(v=>el(line,'td',v))}
+  }
+  const revision=r.revision;
+  const pd=detail(area,'員工基本資料與薪資設定　·　'+(current?current.type+' ／ '+current.unit+' ／ '+current.status:'尚未設定'));
+  el(pd,'p',employee+'　每次儲存新增一筆紀錄。同一天有多筆時採用最新一筆。');
+  const pf=el(pd,'form'),v=current||{};
+  const effective=field(pf,'生效日','effective','date',v.effective>=first?v.effective:first);effective.min=first;effective.max=last;
+  const hire=field(pf,'到職日','hire','date',v.hire||'');
+  hire.onchange=()=>{if(hire.value>effective.value&&hire.value<=last)effective.value=hire.value};
+  field(pf,'離職日（最後工作日）','exit','date',v.exit);
+  field(pf,'聘僱類型','type',['正職','兼職','工讀生'],v.type||'正職');
+  const job=field(pf,'職務','job','text',v.job);
+  job.setAttribute('list','jobs25');const dl=el(pf,'datalist');dl.id='jobs25';
+  for(const j of ['獸醫師','獸醫助理','櫃台','行政','其他'])dl.append(new Option(j,j));
+  field(pf,'生效日起狀態','status',['在職','留職停薪','離職'],v.status||'在職');
+  const unit=field(pf,'計薪方式','unit',['月薪','日薪','時薪'],v.unit||'月薪');
+  const target28=field(pf,'每月約定時數（選填）','monthlyHours','number',v.monthlyHours||'',744);
+  target28.required=false;target28.placeholder='不限';
+  const hint28=el(pf,'p','時薪按月累計實際工時。約定時數只供提醒，不限制排班或計薪。');
+  const daily28=field(pf,'每日約定時數','daily','number',v.daily,24);
+  const weekly28=field(pf,'每週約定時數','weekly','number',v.weekly,168);
+  const mode=field(pf,'排班方式','mode',['固定班','彈性排班'],v.mode||'彈性排班');
+  field(pf,'預設上班','from','time',v.from||'09:00');
+  field(pf,'預設下班','to','time',v.to||'18:00');
+  field(pf,'預設休息（分）','rest','number',v.rest??0,1439).step=1;
+  const dutyMode=field(pf,'休診期間','dutyMode',['rest','rotate','full'],v.dutyMode||'rest');
+  ['正常休息','輪班值勤','全程值勤'].forEach((x,i)=>dutyMode.options[i].text=x);
+  const rs=field(pf,'輪值開始','rotateStart','time',v.rotateStart||'12:00'),re=field(pf,'輪值結束','rotateEnd','time',v.rotateEnd||'13:00');
+  dutyMode.onchange=()=>{rs.parentNode.hidden=re.parentNode.hidden=dutyMode.value!=='rotate';rs.required=re.required=dutyMode.value==='rotate'};dutyMode.onchange();
+  field(pf,'開診前準備（分）','prep','number',v.prep||0,240).step=1;
+  field(pf,'閉診後整理（分）','wrap','number',v.wrap||0,240).step=1;
+  el(pf,'p','人事考勤加值｜輪值及準備時間只在員工班內計算。全日休診請另排特殊值班。已扣休診的分段班不再扣預設休息。實休另行核對。');
+  const days=el(pf,'div','','bar weekdays25');el(days,'span','固定班星期');
+  for(const i of [1,2,3,4,5,6,0]){
+   const label=el(days,'label'),box=el(label,'input');box.type='checkbox';box.value=i;box.checked=(v.days||[]).includes(i);
+   label.append('日一二三四五六'[i])
+  }
+  mode.onchange=()=>days.hidden=mode.value!=='固定班';mode.onchange();
+
+  const rate=field(pf,'約定金額（元）','rate','number',v.rate);
+  unit.onchange=()=>{
+   const hourly=unit.value==='時薪';
+   rate.parentNode.firstChild.nodeValue=unit.value+'金額（元）';
+   for(const f of [daily28,weekly28]){f.required=!hourly;f.disabled=hourly;f.parentNode.hidden=hourly}
+   target28.disabled=target28.parentNode.hidden=hint28.hidden=!hourly
+  };unit.onchange();
+  field(pf,'加班每小時（元）','ot','number',v.ot,999999);
+  el(pf,'button','儲存聘僱設定').type='submit';
+  el(pd,'p','下班早於上班時視為跨夜。離職日當天仍可上班，若狀態選離職，生效日起即停用上班打卡。請另在「人員與權限」管理登入權限。');
+  pf.onsubmit=e=>{
+   e.preventDefault();const val={};
+   for(const i of pf.elements)if(i.name)val[i.name]=i.type==='number'?Number(i.value):i.value.trim();
+   if(val.unit==='時薪'){
+    val.daily=0;val.weekly=0;
+    if(!val.monthlyHours)delete val.monthlyHours
+   }else delete val.monthlyHours;
+   val.days=[...days.querySelectorAll('input:checked')].map(i=>+i.value);
+   const time=s=>+s.slice(0,2)*60 + +s.slice(3);
+   if(val.status==='離職'&&!val.exit)return alert('請填寫離職日，並將停用生效日設為離職日的翌日或之後');
+   if(val.status==='離職'&&val.exit>=val.effective)return alert('離職停用生效日必須在最後工作日之後');
+   if(!val.job||val.hire>val.effective||(val.exit&&val.exit<val.hire))return alert('請確認職務、到職日及生效日');
+   if(val.mode==='固定班'&&!val.days.length)return alert('請選固定班星期');
+   if(val.dutyMode==='rotate'&&val.rotateEnd<=val.rotateStart)return alert('輪值時間需在同日，結束須晚於開始。');
+   if(val.rest>=(time(val.to)-time(val.from)+1440)%1440)return alert('請核對上下班時間，休息須短於班次');
+   const impact=(val.status!=='在職'||val.exit)&&r.profiles.some(x=>x.effective>val.effective)?'本次狀態與離職日將延用到所有後續已登記的異動，未來復職請重新設定。':'';
+   if(confirm(employee+' 自 '+val.effective+' 起採用這份設定？'+impact+'已保存的薪資單保持原樣。'))request('profile',{value:val,revision})
+  };
+  if(r.profiles.length){
+   const hist=detail(pd,'聘僱與調薪歷程（'+r.profiles.length+'）');
+   for(const h of r.profiles){
+    const p=h.payload;el(hist,'p',[h.effective,p.type,p.job,p.status,p.statusFrom?'沿用 '+p.statusFrom+' 狀態':'手動設定',p.unit+p.rate+' 元','加班 '+p.ot+' 元／時',...(p.unit==='時薪'?[p.monthlyHours?p.monthlyHours+' h／月':'按月累計（不限）']:[p.daily+' h／日',p.weekly+' h／週']),p.mode,({rest:'正常休息',rotate:'輪班 '+p.rotateStart+'–'+p.rotateEnd,full:'全程值勤'})[p.dutyMode||'rest'],p.from+'–'+p.to,'休 '+p.rest+' 分','到職 '+p.hire,'離職 '+(p.exit||'—'),stamp(h.created),r.people.find(i=>i.id===h.author)?.name||h.author].join(' · '))
+   }
+  }
+  if(current){
+   const bar=el(area,'div','','bar');
+   btn(bar,'套用預設時間至單筆排班',()=>{
+    const p=match(form.elements.day.value);if(!p)return alert('當日尚無設定');
+    kind.value='shift';form.elements.from.value=p.from;form.elements.to.value=p.to;form.elements.next.checked=p.to<=p.from;form.elements.day.focus()
+   });
+   btn(bar,'建立本月固定班',()=>{if(confirm(employee+' '+m+' 依已儲存的各日固定班建立整月班表（含已過日期）。略過重疊時段及非在職日，套用全院休診及個人排休，既有班次保留。'))request('batch',{revision})})
+  }
+  const money=x=>Number(x).toLocaleString('zh-TW',{maximumFractionDigits:2});
+  const round=x=>Math.round((x+Number.EPSILON)*100)/100;
+  const hrs=x=>(x/60).toFixed(2);
+  const summary=detail(pay,'薪資試算與月報　·　管理者專用');
+  const tools=el(summary,'div','','bar');
+  function print(title,headers,rows,foot){
+   const w=window.open('','_blank');if(!w)return alert('請允許列印視窗');
+   w.opener=null;w.document.title=title;const b=w.document.body;
+   el(b,'style','@page{size:A4;margin:12mm}body{font:10pt system-ui;color:#173b36}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px solid #bbb;text-align:left}tr{break-inside:avoid}p{white-space:pre-wrap}');
+   el(b,'h2',title);const line=table(b,headers);rows.forEach(line);el(b,'p',foot);el(b,'p','員工簽名 __________________　主管核對 __________________');w.focus();w.print()
+  }
+  const headers=['員工','本薪','加班費','津貼','獎金','扣項','試算淨額'];
+  const amounts=s=>[s.name,...['base','extra','allowance','bonus','minus','total'].map(k=>money(s[k]))];
+  const printSlip=s=>print(m+'　'+s.name+'　薪資試算（新臺幣）',headers,[amounts(s)],s.lines.join('\n')+'\n'+(s.note||'')+'\n僅供核對，未入帳。');
+  btn(tools,'全院薪資彙總',()=>request('team'));
+  if(r.team){
+   summary.open=true;const reports=r.team.map(i=>i.payload);
+   const row=table(summary,headers);reports.forEach(s=>row(amounts(s)));
+   const missing=r.people.filter(p=>!r.team.some(i=>i.employee===p.id)).map(p=>p.name);
+   const totals=['合計',...['base','extra','allowance','bonus','minus','total'].map(k=>money(reports.reduce((s,j)=>s+j[k],0)))];row(totals);
+   const info='僅列各人本月最後保存版本，未儲存者未計入。未儲存員工 '+(missing.join('、')||'無');
+   el(summary,'p',info);
+   btn(summary,'匯出全院 CSV',()=>{
+    const csv=[headers,...reports.map(s=>[s.name,s.base,s.extra,s.allowance,s.bonus,s.minus,s.total]),totals,[info]].map(row=>row.map(v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n');
+    const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));link.download=m+'-薪資試算.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+   });
+   btn(summary,'列印全院彙總',()=>print(m+' 全院薪資試算（新臺幣）',headers,[...reports.map(amounts),totals],info))
+  }
+  if(r.slips.length){
+   const saved=detail(summary,'本月已保存試算（'+r.slips.length+'）');
+   for(const s of r.slips)btn(saved,stamp(s.created)+'　'+money(s.payload.total)+' 元 · 列印',()=>printSlip(s.payload))
+  }
+  if(!current){el(summary,'p','請先在上方設定此員工的聘僱資料。');return}
+  const items=new Map();
+  function day(x){
+   const k=date(x);if(!items.has(k))items.set(k,{k,p:match(k),work:[],shift:[],leave:[],extra:[],open:false});
+   return items.get(k)
+  }
+  for(const [x,y] of r.clock){const j=day(x);if(y)j.work.push([Date.parse(x),Date.parse(y)]);else j.open=true}
+  for(const e of r.events)if(e.state==='approved')day(e.start)[e.kind].push([Date.parse(e.start),Date.parse(e.end),e.id]);
+  const rows=[...items.values()].sort((x,y)=>x.k.localeCompare(y.k));
+  const duration=arr=>arr.reduce((s,[x,y])=>s+(y-x)/60000,0);
+  const overlap=([x,y],arr)=>arr.reduce((s,[a,b])=>s+Math.max(0,Math.min(y,b)-Math.max(x,a))/60000,0);
+  const expected26=j=>j.shift.every(s=>r.planned?.[s[2]]!=null)?j.shift.reduce((n,s)=>n+r.planned[s[2]],0):Math.max(0,duration(j.shift)-(j.shift.length===1?(j.p?.rest||0):0));
+  const audit=el(area,'article');
+  const weekly=new Map();
+  for(const j of rows){
+   if(j.p?.unit==='時薪')continue;
+   const start=new Date(j.k+'T00:00:00Z');start.setUTCDate(start.getUTCDate()-(start.getUTCDay()+6)%7);
+   const wk=start.toISOString().slice(0,10);
+   const w=weekly.get(wk)||{planned:0,limit:j.p?.weekly};
+   w.planned+=expected26(j);weekly.set(wk,w)
+  }
+  const weeklyView=detail(audit,'每週排班核對（週一起算，僅含本月）');
+  weeklyView.hidden=!weekly.size;
+  for(const [wk,w] of weekly)el(weeklyView,'p',wk+' 起　排班 '+hrs(w.planned)+' h ／ 週約定 '+(w.limit??'未設定')+' h',w.planned>w.limit*60?'warn25':'');
+  el(audit,'b','工時核對　·　'+m);
+  const monthly28=el(audit,'p'),limit28=el(audit,'p');
+  const info=el(audit,'p'),details=detail(audit,'逐日核對休息、遲到、早退及漏卡');
+  el(details,'p','時數依上班日歸月。實休只填打卡區間內未另打下班卡的休息分鐘。異常為提醒，不直接扣薪。');
+  const row=table(details,['日期','排班 h','打卡 h','請假 h','核准加班 h','實休（分）','待核對']);
+  const prev=r.slips[0]?.payload||{},rests=prev.rests||{};
+  if(r.slips.length)el(details,'p','已帶入上次保存的實休，請依最新打卡重新核對。');
+  const warnings=[];
+  for(const j of rows){
+   const flags=[],work=duration(j.work),shift=duration(j.shift);
+   j.planned=expected26(j);
+   if(j.shift.some(s=>r.conflicts?.includes(s[2])))flags.push('休診或排休重疊');
+   j.ot=j.work.reduce((s,span)=>s+overlap(span,j.extra),0);
+   if(j.p&&j.p.unit!=='時薪'&&j.planned>j.p.daily*60)flags.push('排班超過日約定');
+   if(j.open)flags.push('未下班');
+   if(!active(j.p,j.k)&&(work||shift))flags.push('無有效聘僱');
+   if(work&&!shift&&!j.extra.length)flags.push('無排班');
+   if(Math.abs(duration(j.extra)-j.ot)>0.01)flags.push('加班與打卡不符');
+   if(j.work.some(i=>overlap(i,j.leave)>0))flags.push('請假與打卡重疊');
+   for(const [x,y,id] of j.shift){
+    if(r.conflicts?.includes(id))continue;
+    if(x>Date.now())continue;
+    const hits=j.work.filter(([a,b])=>a<y&&b>x);
+    if(!hits.length){if(!j.open&&overlap([x,y],j.leave)<(y-x)/60000)flags.push('缺上班卡');continue}
+    const begin=Math.min(...hits.map(i=>i[0])),end=Math.max(...hits.map(i=>i[1]));
+    if(begin>x&&Math.floor((begin-x)/60000-overlap([x,begin],j.leave))>0)flags.push('遲到 '+Math.floor((begin-x)/60000-overlap([x,begin],j.leave))+' 分');
+    if(end<y&&y<Date.now()&&!j.open&&Math.floor((y-end)/60000-overlap([end,y],j.leave))>0)flags.push('早退 '+Math.floor((y-end)/60000-overlap([end,y],j.leave))+' 分')
+   }
+   const cells=row([j.k.slice(5),hrs(shift),hrs(work),hrs(duration(j.leave)),hrs(duration(j.extra)),'',flags.join('、')||'—']);
+   if(flags.length){cells[6].style.color='#ac2525';warnings.push(j.k+' '+flags.join('、'))}
+   if(work){j.input=field(cells[5],'','rest'+j.k,'number',rests[j.k]??0,Math.floor(work-j.ot+0.00001));j.input.step=1;j.input.style.width='78px';j.input.setAttribute('aria-label',j.k+' 休息分鐘')}
+  }
+  btn(details,'帶入單段班預設休息',()=>{if(confirm('限正常休息、單段打卡且單班，略過特殊值班與休診調整日，將取代該日實休。請再逐日核對。')){for(const j of rows)if(j.input&&j.work.length===1&&j.shift.length===1&&(!j.p?.dutyMode||j.p.dutyMode==='rest')&&!r.events.some(e=>e.id===j.shift[0][2]&&(e.label?.startsWith('特殊值班')||e.label?.includes('休診排休調整')||r.conflicts?.includes(e.id))))j.input.value=j.p?.rest||0;dirty25.add('slip');calculate()}});
+  if(warnings.length)el(audit,'p',warnings.length+' 日有異常，請展開逐日核對。','warn25');
+  const sf=el(summary,'form');el(summary,'p','時薪依已下班分鐘扣實休及重疊的核准加班。日薪依有一般工時的出勤日計一次。月薪遇到離職、到職、留停、調薪或混合計薪請人工核定。請假不自動扣款。');
+  const base=field(sf,'本薪覆核（空白自算）','base','number',''),extra=field(sf,'加班費覆核（空白自算）','extra','number','');
+  base.required=extra.required=false;
+  const allowance=field(sf,'津貼','allowance','number',prev.allowance??0),bonus=field(sf,'獎金','bonus','number',prev.bonus??0),minus=field(sf,'已核對扣項','minus','number',prev.minus??0);
+  const note=field(sf,'核對備註','note','text',prev.note||'',160);
+  const output=el(summary,'p','','result25'),actions=el(summary,'div','','bar');
+  const verified=el(summary,'label','','check25'),check=el(verified,'input');check.type='checkbox';verified.append('已核對出勤、實休、異常、加班、請假與各項金額');
+  if(r.slips.length)el(summary,'p','已載入上次津貼、獎金、扣項與備註。本薪、加班費依最新工時重算，人工覆核金額請重新確認。');
+  function calculate(){
+   check.checked=false;
+   let gross=0,rest=0,ot=0,normal=0,planned=0,leave=0,approved=0,regularPay=0,overtime=0,days=0;
+   let manual=false,invalid=false,manualOT=false;
+   const byRate28=new Map();let actual28=0,plan28=0;
+   const monthly=new Set(),basis=new Set(),breaks={};
+   for(let i=1;i<=+last.slice(-2);i++){
+    const k=m+'-'+String(i).padStart(2,'0'),p=match(k);
+    if(active(p,k)){
+     basis.add(p.effective+' '+p.unit+' '+p.rate+' 元，加班每時 '+p.ot+' 元');
+     if(p.unit==='月薪')monthly.add(p.rate)
+    }
+   }
+   if(monthly.size){
+    regularPay=[...monthly][0];
+    for(let i=1;i<=+last.slice(-2);i++){
+     const k=m+'-'+String(i).padStart(2,'0'),p=match(k);
+     if(!active(p,k)||p.unit!=='月薪'||p.rate!==regularPay)manual=true
+    }
+   }
+   for(const j of rows){
+    const w=duration(j.work),b=Number(j.input?.value||0),n=Math.max(0,w-b-j.ot);
+    if(j.input&&!j.input.checkValidity())invalid=true;
+    breaks[j.k]=b;gross+=w;rest+=b;normal+=n;ot+=j.ot;planned+=j.planned;leave+=duration(j.leave);approved+=duration(j.extra);
+    if(w&&!active(j.p,j.k))manual=true;
+    if(j.p?.unit==='時薪'){
+     actual28+=w-b;plan28+=j.planned;
+     if(n>0)byRate28.set(j.p.rate,(byRate28.get(j.p.rate)||0)+n)
+    }
+    if(n>0.00001){days++;if(j.p?.unit==='日薪')regularPay+=j.p.rate}
+    if(j.ot&&!j.p?.ot)manualOT=true;
+    overtime+=j.ot*(j.p?.ot||0)/60
+   }
+   const breakdown28=[];let hourlyPay28=0;
+   for(const [rate,mins] of byRate28){
+    hourlyPay28+=mins*rate/60;
+    breakdown28.push(hrs(mins)+' h × '+money(rate)+' 元')
+   }
+   regularPay+=hourlyPay28;
+   const hourly28=current.unit==='時薪',limit=hourly28?Number(current.monthlyHours)||0:0;
+   monthly28.textContent=hourly28||byRate28.size?'本月時薪制　排班 '+hrs(plan28)+' h　實際 '+hrs(actual28)+' h　一般工資 '+(breakdown28.length?breakdown28.join(' ＋ ')+' ≈ ':'')+money(round(hourlyPay28))+' 元（加班另計）':'';
+   limit28.textContent=limit?'每月約定 '+limit+' h　'+(actual28>limit*60?'實際超出 '+hrs(actual28-limit*60)+' h':'尚餘 '+hrs(limit*60-actual28)+' h')+(plan28>limit*60?'　排班超出 '+hrs(plan28-limit*60)+' h':''):'';
+   limit28.className=limit&&Math.max(actual28,plan28)>limit*60?'warn25':'';
+   if(Math.abs(approved-ot)>0.01)manualOT=true;
+   info.textContent='應出勤（扣除休診、排休及適用休息） '+hrs(planned)+' h　實際 '+hrs(gross-rest)+' h　實休 '+rest+' 分　一般 '+hrs(normal)+' h　加班重疊 '+hrs(ot)+' h';
+   const s={name:employee,rests:breaks,base:base.value===''?round(regularPay):+base.value,extra:extra.value===''?round(overtime):+extra.value,bonus:+bonus.value,allowance:+allowance.value,minus:+minus.value,note:note.value.trim()};
+   s.total=round(s.base+s.extra+s.bonus+s.allowance-s.minus);
+   const issues=[];
+   if(invalid)issues.push('實休不可超過一般打卡分鐘');
+   if(manual&&!base.value)issues.push('請人工填寫本薪');
+   if(manualOT&&!extra.value)issues.push('請人工填寫加班費');
+   if(s.total<0)issues.push('扣項超過應發');
+   if((base.value||extra.value)&&!s.note)issues.push('請填覆核原因');
+   if(rows.some(j=>j.open))issues.push('有未下班紀錄');
+   if(r.events.some(e=>e.state==='pending'))issues.push('尚有待審申請');
+   s.lines=[...basis,...[monthly28.textContent,limit28.textContent].filter(Boolean),info.textContent,'一般出勤 '+days+' 日　請假 '+hrs(leave)+' h　核准加班 '+hrs(approved)+' h',base.value?'本薪人工覆核':'本薪自算',extra.value?'加班人工覆核':'加班依重疊時數計算',...warnings,...rows.map(j=>j.k+'　打卡 '+hrs(duration(j.work))+' h　實休 '+breaks[j.k]+' 分　加班重疊 '+hrs(j.ot)+' h')];
+   output.textContent=issues.length?issues.join('、'):'本薪 '+money(s.base)+' 元　加班費 '+money(s.extra)+' 元　試算淨額 '+money(s.total)+' 元';
+   output.style.color=issues.length?'#ac2525':'#175949';
+   return issues.length?null:s
+  }
+  function verifiedSlip(){
+   const ok=check.checked;
+   if(!sf.reportValidity())return;
+   const result=calculate();check.checked=ok;
+   if(!result)return alert(output.textContent);
+   if(!ok)return alert('請先完成核對並勾選確認');
+   return result
+  }
+  sf.oninput=calculate;sf.onsubmit=e=>e.preventDefault();details.oninput=calculate;
+  btn(actions,'保存本月試算',()=>{const s=verifiedSlip();if(s&&confirm('儲存 '+employee+' '+m+' 試算 '+money(s.total)+' 元？不會入帳。'))request('slip',{revision,value:s})});
+  btn(actions,'列印個人明細',()=>{const s=verifiedSlip();if(s)printSlip(s)});
+  calculate()
+ }
+
+ async function request(action='read',payload={}){
+  if(busy||!d.open)return;
+  if(!discard25(action)){person.value=selected25;month.value=month25;loadedMonth=month25;return}
+  if(a!==CURRENT_USER?.id||t!==CURRENT_TENANT_ID)return d.close();
+  const u=person.value||a,m=month.value,rev=++seq;
+  busy=true;msg.textContent='處理中…';msg.style.color='#185f54';
+  q('section').hidden=true;q('.overview25 details').open=false;
+  let timer;
+  try{
+   if(action==='booking26'){
+    const response=await Promise.race([_supabase.rpc('ob_staff',{p_action:'closed_day',p_data:payload}),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('預約操作逾時，請先重新讀取核對')),15000)})]);
+    clearTimeout(timer);
+    if(!d.open||a!==CURRENT_USER?.id||t!==CURRENT_TENANT_ID)return d.close();
+    if(response.error||!response.data?.ok)throw Error(response.error?.message||'未確認預約狀態，請重讀');
+    payload={};
+   }
+   const {data:r,error}=await Promise.race([_supabase.rpc('staff_hr_v4825',{p_actor:a,p_tenant:t,p_month:m,p_data:{action:action==='booking26'?'read':action,employee:u,...payload}}),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('連線逾時，請重新開啟人事管理核對紀錄後再操作。')),15000)})]);
+   if(!d.open||rev!==seq)return;
+   if(a!==CURRENT_USER?.id||t!==CURRENT_TENANT_ID)return d.close();
+   if(error)throw Error(error.code==='PGRST202'?'請先完成 0027 人事資料庫更新。':error.message);
+   if(r?.tenant!==t||r.actor!==a||r.employee!==u)throw Error('員工資料不符，請重新登入。');
+   person.replaceChildren(...r.people.map(p=>new Option(p.name,p.id)));person.value=u;
+   kind.replaceChildren(...Object.keys(names).filter(k=>k==='shift'?r.admin:u===a).map(k=>new Option(names[k],k)));
+   if(r.admin)kind.add(new Option('特殊值班','duty'));
+   if(action==='add'){form.elements.label.value='';form.elements.next.checked=false;if(payload.kind)kind.value=payload.kind}
+   const hours={shift:0,leave:0,extra:0};let pending=0,ms=0,open=0;
+   const clock=q('.overview25 details div');clock.replaceChildren();
+   for(const [x,y] of r.clock){
+    if(y)ms+=Date.parse(y)-Date.parse(x);else open++;
+    const line=document.createElement('p');line.textContent=fmt(x)+' – '+(y?fmt(y):'尚未下班');clock.append(line)
+   }
+   if(!r.clock.length)clock.textContent='本月無打卡紀錄';
+   const list=q('.events');list.replaceChildren();
+   for(const e of r.events){
+    if(e.state==='approved')hours[e.kind]+=(Date.parse(e.end)-Date.parse(e.start))/3600000;
+    if(e.state==='pending')pending++;
+    const line=document.createElement('div'),span=document.createElement('span');line.className='line';
+    span.textContent=fmt(e.start)+' – '+fmt(e.end)+'　'+names[e.kind]+' '+e.label+' · '+(e.kind==='shift'&&e.state==='approved'?'已排班':states[e.state]);line.append(span);
+    if(r.conflicts?.includes(e.id)){span.textContent+=' · 與休診或排休衝突';span.style.color='#ac2525'}
+    function btn(op,text){const b=document.createElement('button');b.textContent=text;b.onclick=()=>{if(confirm(text+'這筆'+names[e.kind]+'？'))request(op,{id:e.id})};line.append(b)}
+    if(e.state==='pending'&&r.admin&&u!==a){btn('approved','核准');btn('rejected','退回')}
+    if((e.state==='pending'&&u===a)||(r.admin&&e.kind==='shift'&&e.state==='approved'))btn('cancelled','撤回');
+    list.append(line)
+   }
+   if(!r.events.length)list.textContent='本月尚無排班或申請。';
+   q('.overview25 strong').textContent='排班 '+hours.shift.toFixed(2)+' h　打卡區間 '+(ms/3600000).toFixed(2)+' h　請假 '+hours.leave.toFixed(2)+' h　加班 '+hours.extra.toFixed(2)+' h　待審 '+pending+' 筆'+(open?'　未下班 '+open+' 筆未計入':'');
+   selected25=u;month25=m;dirty25.clear();
+   calendar26(r,u,m,action);
+   payroll25(r,u,m);
+   msg.textContent=action==='booking26'?'已同步整日預約設定。':action==='batch'?'本月新增 '+r.added+' 班，休診或排休影響 '+(r.affected||0)+' 日。已跳過重疊及非在職日。':action==='slip'?'已儲存本月薪資試算，可從薪資試算歷程列印。':action==='profile'?'已保存聘僱設定，請核對排班。':action==='read'?'已讀取。請假與加班須由其他管理者審核。':'已更新紀錄。';
+   if(action==='slip')q('.salary details').open=true;
+   q('section').hidden=false
+  }catch(e){
+   if(['profile','slip','batch','add','rule','remove_rule','booking26'].includes(action)){q('section').hidden=false;msg.textContent=(e.message||'操作結果不明')+'。已保留輸入，連線中斷請先重新讀取核對。';msg.style.color='#a32922';return}
+   msg.textContent=e.message||'無法讀取，請重新開啟。';msg.style.color='#a32922';const retry=document.createElement('button');retry.textContent='重新讀取';retry.onclick=()=>request();msg.append(retry);
+  if(u!==a){const back=document.createElement('button');back.textContent='回本人紀錄';back.onclick=()=>{person.value=a;form.reset();form.elements.day.value=m+'-01';request()};msg.append(back)}}
+  finally{clearTimeout(timer);busy=false}
+ }
+ let loadedMonth=today.slice(0,7);
+ month.min='2000-01';month.max='2099-12';
+ month.onchange=()=>{
+  if(!month.value||!month.validity.valid){month.value=loadedMonth;msg.textContent='已保留原月份，請選擇有效月份。';return}
+  loadedMonth=month.value;form.reset();form.elements.day.value=month.value===today.slice(0,7)?today:month.value+'-01';request()
+ };
+ person.onchange=()=>{form.reset();form.elements.day.value=month.value===today.slice(0,7)?today:month.value+'-01';request()};q('.bar button').onclick=()=>request();
+ form.onsubmit=e=>{e.preventDefault();const f=form.elements,day=f.day.value;
+ const end=f.next.checked?new Date(Date.parse(day+'T00:00:00Z')+86400000).toISOString().slice(0,10):day;
+ if(day.slice(0,7)!==month.value||(!f.next.checked&&f.to.value<=f.from.value)||(f.next.checked&&f.to.value>f.from.value)){msg.style.color='#a32922';msg.textContent='請核對月份和起訖時間，跨夜請勾選隔日，單筆最多 24 小時。';return}
+ request('add',{kind:kind.value==='duty'?'shift':kind.value,duty:kind.value==='duty',start:day+'T'+f.from.value+':00+08:00',end:end+'T'+f.to.value+':00+08:00',label:f.label.value.trim()})};
+ request();
+}
+
+function go(k,label){
+ if(k==='hr21'){if(!preview&&allowed(k))hr21();else out.textContent='進階人事管理';return}
+ if(k==='clock18'){staffClock18();return}
+ if(!preview&&deskKeys15.has(k)){
+  if(!allowed(k))return;
+  if(!home13.classList.contains('active'))switchTab('appointments');
+  if(!home13.classList.contains('active'))return;
+ }
+
+ if(k==='queue'||k==='daily'){if(allowed(k))quick(k);else out.textContent='此帳號目前無法使用此功能。';return}
+ out.textContent='';
+ if(preview){out.style.cssText='position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#173f38;color:white;border-radius:12px;padding:4px 16px;z-index:5;white-space:nowrap;pointer-events:none';clearTimeout(out.timer);out.timer=setTimeout(()=>{out.textContent='';out.style.cssText=''},1800);out.textContent='預覽模式　›　'+label;return}
+ if(!allowed(k)){out.textContent='目前無法開啟，請確認帳號權限或模組是否開通。';return}
+ const n=target(k);
+ if(filters[k]||['register','new','checkin','schedule','reminders'].includes(k))show13(true);
+ if(k==='schedule'){setJournalScheduleMode(false);n.scrollIntoView({block:'center'});return}
+ if(k==='reminders'){setHomeVaccineExpandedV9010(true);n.scrollIntoView({block:'center'});return}
+ if(filters[k])filterAppointmentsStatus(filters[k]);
+ else if(k==='register')n.focus({preventScroll:true});
+ else if(k==='checkin')return openJournalAppointmentForm();
+ else {n.click();if(k==='beds'&&$('inpatients').classList.contains('active')){$('hospitalBoardV451').open=true;$('hospitalBoardV451').scrollIntoView()}return}
+ n.scrollIntoView({block:k==='register'?'center':'start'});
+}
+map.querySelectorAll('.room').forEach((r,i)=>{
+ const more=document.createElement('button');more.type='button';more.className='more490';more.textContent='•••';more.setAttribute('aria-label',groups[i][0]+'更多功能');more.onclick=()=>menu(i);r.append(more);
+});
+map.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go==='office'?menu(3):go(b.dataset.go,b.querySelector('span').textContent));
+$('all490').onclick=()=>menu(-1);
+$('close490').onclick=()=>dlg.close();
+$('reg15').onclick=()=>go('register','搜尋掛號');
+$('logout15').onclick=()=>{if(!preview&&visible15($('nav-logout')))$('nav-logout').click()};
+const badges={};
+for(const key of ['waiting','posTabV77','pharmacy','online_booking','inpatients','medicines','items']){
+ const badge=document.createElement('b');badge.className='status490';badges[key]=badge;map.querySelector('[data-go="'+key+'"]').append(badge);
+}
+if(preview){Object.entries({waiting:'3 隻候診',posTabV77:'4 筆',pharmacy:'待配 2',online_booking:'2 筆待審',inpatients:'5/12 床',medicines:'低庫存 3',items:'低庫存 1'}).forEach(([k,v])=>badges[k].textContent=v);return}
+const txt=id=>$(id)?.textContent.trim()||'';
+function refresh(){
+ const shift=map.querySelector('[data-go="posShiftTabV77"]');
+ const hideShift=!allowed('posShiftTabV77');
+ if(shift.hidden!==hideShift)shift.hidden=hideShift;
+ const values={},wait=txt('journalWaitingCount'),pay=txt('posHomeCountV77'),book=$('booking-nav-count-v62'),ph=txt('nav-pharmacy').match(/待配\s*(\d+)／退回\s*(\d+)/);
+ if(/^\d+$/.test(wait))values.waiting=wait+' 隻候診';
+ if($('posHomeV77')&&!$('posHomeV77').hidden&&/^\d+\s*筆$/.test(pay))values.posTabV77=pay;
+ if(book&&!book.hidden&&/^\d+$/.test(book.textContent))values.online_booking=book.textContent+' 筆待審';
+ if(ph)values.pharmacy='待配 '+ph[1]+(+ph[2]?' 退 '+ph[2]:'');
+ const beds=[...document.querySelectorAll('#hospitalBoardCardsV451 .hospital-bed-v451')];
+ if(beds.length)values.inpatients=beds.filter(b=>['住院中','隔離中','ICU 監護中'].includes(b.dataset.state)).length+'/'+beds.length+' 床';
+ for(const k of ['medicines','items']){
+  const count=$('lowStockNoticeV39-'+k+'-list')?.querySelectorAll('li').length;
+  if(count)values[k]='低庫存 '+count;
+ }
+ for(const [k,b] of Object.entries(badges)){const v=values[k]&&allowed(k)?values[k]:'';if(b.textContent!==v)b.textContent=v}
+}
+let queued=false;
+const obs=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;refresh()})}});
+const home13=$('appointments');
+function show13(work){
+ home13.classList.toggle('desk13',work);
+ if(!work){
+
+  if(typeof closeGlobalSearchResults==='function'&&!$('globalSearchResultsPanel')?.hidden)closeGlobalSearchResults();
+ }
+ const area=home13.closest('.content-area');
+ if(area)area.scrollTop=0;
+}
+function return13(){
+ if(!home13.classList.contains('active'))switchTab('appointments');
+ if(home13.classList.contains('active')){
+  show13(false);
+  $('desk13').focus({preventScroll:true});
+ }
+}
+$('return13').onclick=return13;
+$('desk13').onclick=()=>{show13(true);filterAppointmentsStatus('all')};
+$('schedule13').onclick=()=>go('schedule','今日預約');
+$('vaccines13').onclick=()=>go('reminders','疫苗提醒');
+$('warn13').onclick=()=>go('daily','每日備份');
+function sync13(){
+ $('wait13').textContent=txt('journalWaitingCount')||'—';
+ $('today13').textContent=txt('journalTodayCount')||'—';
+ const warning=txt('sb-home-summary');
+ $('warn13').hidden=!allowed('daily')||$('sb-home')?.hidden||!(/失敗|暫停|需處理|未啟用|異常|未完成/.test(warning)||$('manualBackupHomeV74')?.hidden===false);
+ $('warn13').title=warning;
+}
+function start13(){
+ const watch=new MutationObserver(sync13);
+ for(const id of ['journalTodayCount','journalWaitingCount','sb-home']){
+  const n=$(id);if(n)watch.observe(n,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']});
+ }
+ sync13();
+ // Never write the observed class attribute back when the desk is already closed.
+ function clearDesk17(){
+  if(!home13.classList.contains('active') && home13.classList.contains('desk13')){
+   home13.classList.remove('desk13');
+  }
+ }
+ new MutationObserver(clearDesk17).observe(home13,{attributes:true,attributeFilter:['class']});
+ $('nav-appointments')?.addEventListener('click',()=>{if(home13.classList.contains('active'))show13(true)});
+ if(typeof registerSessionLifecycle==='function')registerSessionLifecycle('logout','ward-home-4813',{before(){document.querySelectorAll('dialog.clock18,dialog.hr21').forEach(n=>{n.close();n.remove()});home13.classList.remove('desk13');if(dlg.open)dlg.close();$('tenant15').textContent='';}});
+}
+
+function setup14(){
+ const logo=$('logo14'),image=$('badge14'),name=$('name14'),original=document.querySelector('sidebar .clinic-home-logo');
+ function syncLogo(){
+  const saved=original?.querySelector('img'),url=saved?.getAttribute('src');
+  const valid=!!url&&saved.style.display!=='none'&&!!original.querySelector('.clinic-name-label');
+  image.hidden=!valid;name.hidden=valid;
+  if(valid){if(image.getAttribute('src')!==url)image.src=url;image.alt=saved.alt}
+  else{image.removeAttribute('src');name.textContent=original?.querySelector('.clinic-name-label')?.textContent||'醫院 Logo'}
+ }
+ if(original){
+  new MutationObserver(syncLogo).observe(original,{subtree:true,childList:true,attributes:true,attributeFilter:['src','style','alt']});
+  syncLogo();
+  logo.onclick=()=>{
+   if(!allowed('clinic')){out.textContent='請由管理者在醫院設定上傳 Logo。';return}
+   $('nav-clinic').click();
+   if($('clinic').classList.contains('active'))$('clinicLogoFileV26')?.scrollIntoView({block:'center'});
+  };
+ }
+ const area=home13.closest('.content-area'),tools=$('tools490');
+ if(!area)return;
+ let pending=0;
+ function fit(){
+  pending=0;
+  if(!home13.classList.contains('active')||home13.classList.contains('desk13'))return;
+  const box=area.getBoundingClientRect(),top=map.getBoundingClientRect().top-box.top+area.scrollTop;
+  const available=Math.min(area.clientHeight,window.innerHeight-box.top)-top-10;
+  const wide=home13.clientWidth;
+  if(wide<1||available<1)return;
+  const width=Math.min(wide,1420,Math.max(wide>690?691:wide,Math.floor(available*1672/941)));
+  if(home13.style.getPropertyValue('--homeWidth14')!==width+'px')home13.style.setProperty('--homeWidth14',width+'px');
+ }
+ function schedule(){if(!pending)pending=requestAnimationFrame(fit)}
+ if(typeof ResizeObserver==='function'){
+  const observer=new ResizeObserver(schedule);
+  for(const n of [area,tools,$('booking-home-alert-v62'),document.querySelector('.main-container>header')])if(n)observer.observe(n);
+ }
+ new MutationObserver(schedule).observe(home13,{attributes:true,attributeFilter:['class']});
+ window.addEventListener('resize',schedule);schedule();
+}
+
+function init(){
+ setup14();
+ start13();
+ const daily=map.querySelector('[data-go="daily"]');
+ const updateDaily=()=>{daily.hidden=!allowed('daily')};
+ updateDaily();if($('nav-backup'))new MutationObserver(updateDaily).observe($('nav-backup'),{attributes:true,attributeFilter:['hidden','style','class']});
+
+ for(const id of ['journalWaitingCount','posHomeV77','booking-nav-count-v62','hospitalBoardCardsV451','items','medicines','appointments']){
+ const n=$(id);if(n)obs.observe(n,id==='appointments'?{attributes:true,attributeFilter:['class']}:{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']});
+ }
+ const side=document.querySelector('sidebar');if(side)obs.observe(side,{childList:true,subtree:true,attributes:true,attributeFilter:['style','hidden']});
+ refresh();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script><div class="journal-welcome"><div><div class="journal-eyebrow">A GOOD DAY STARTS WITH A LITTLE CARE</div><h1>用耐心愛心對待每個毛孩</h1><p>一杯茶，一本手帳，開始今天的院務。</p><div class="journal-workflow"><span><b id="journalWaitingCount">—</b>位毛孩等候中</span><span><b id="journalTodayCount">—</b>筆今日預約</span></div></div><aside class="journal-welcome-right-v855"><section id="sb-home" hidden aria-label="首頁備份狀態">
+<details id="sb-home-details"><summary id="sb-home-summary" role="status" aria-live="polite">備份狀態</summary><div id="sb-home-text"></div></details>
+<small id="sb-home-last"></small><button id="sb-home-go" type="button">備份設定</button>
+</section><img alt="犬貓兔手繪插畫" src="/assets/frontend/images/789849913983b15ee2975041.png"></aside></div><div class="journal-home-grid" id="journalHomeGrid"><div class="journal-waiting"><div class="journal-home-heading"><div><h2>等候中的小寶貝</h2><small>核對飼主後，再打開這位毛孩的病歷。</small></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;"><button type="button" id="homeNewRegistrationV931" class="btn-success" style="background:#52794c;color:#fff;padding:11px 22px;font-size:1rem;" onclick="openHomeRegistrationV931()">＋ 新增建檔</button><button class="journal-quiet" type="button" onclick="openJournalAppointmentForm()">＋ 新增報到</button></div></div><div id="journalHomeSearchDock"><div class="journal-live-search" id="journalLiveSearch"><input type="text" id="globalSearchInput" class="search-box" placeholder="寵物／電話／編號，或 momo 王" onkeydown="handleGlobalSearch(event)" oninput="closeGlobalSearchResults()"><input type="text" id="globalSearchOwnerInput" class="search-box" aria-label="飼主姓名或姓氏篩選" placeholder="飼主姓名／姓氏（可不填）" onkeydown="handleGlobalSearch(event)" oninput="closeGlobalSearchResults()" style="max-width:240px;"><button class="journal-search-submit" type="button" onclick="handleGlobalSearch({key:'Enter',preventDefault(){}})">搜尋 ↗</button><button type="button" id="globalPreviousSearchV73" class="btn-secondary" onclick="repeatGlobalSearchV73()" disabled>上一筆搜尋</button></div></div><details class="journal-filter-tools"><summary>篩選時段與狀態</summary><div class="journal-filters">
+                            <button class="btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="filterAppointmentsStatus('all')">全部</button>
+                            <button class="btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="filterAppointmentsStatus('上午診')">🌅 上午診</button>
+                            <button class="btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="filterAppointmentsStatus('下午診')">☀️ 下午診</button>
+                            <button class="btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="filterAppointmentsStatus('夜診')">🌙 夜診</button>
+                            <button class="btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="filterAppointmentsStatus('已預約')">全部預約</button>
+                            <button class="btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="filterAppointmentsStatus('今日預約')">📋 今日預約</button>
+                            <button class="btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="filterAppointmentsStatus('未來預約')">📅 未來預約</button>
+                            <button class="btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="filterAppointmentsStatus('候診中')">候診中</button>
+                            <button class="btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="filterAppointmentsStatus('診間看診中')">看診中</button>
+                        </div><button type="button" class="btn-secondary journal-view-switch" id="journalViewToggle" onclick="toggleJournalAppointmentView()" aria-pressed="false">切換表格</button></details>
+                    
+                    
+<div id="journalAppointmentCards" class="journal-patients"><p class="journal-empty">等待載入報到與預約資料…</p></div><p class="journal-picture-note">圖片為品種示意，請以寵物姓名與飼主確認病患。</p>
+<table id="appointmentTable" class="journal-table-hidden">
+                        <thead><tr><th>晶片號碼</th><th>寵物名字</th><th>飼主</th><th>時段 / 醫師</th><th>預約時間 / 報到時間</th><th>目前狀態</th><th>快捷操作與歸檔</th></tr></thead>
+                        <tbody id="appointmentTableBody">
+                            <tr><td colspan="7" style="text-align: center; color: #64748b;">尚無報到病患，請透過上方全域搜尋帶入病患...</td></tr>
+                        </tbody>
+                    </table>
+                <details class="card journal-form-inline" id="journalAppointmentForm"><summary class="journal-form-summary">＋ 新增／修改預約（展開填寫）</summary>
+                    <h2>寫下下一次見面的時間</h2>
+                    <div class="form-grid">
+                        <div class="form-group span-2"><label>預約/報到時間</label><input type="datetime-local" id="appointmentTime"></div>
+                        <div class="form-group span-2">
+                            <label>搜尋並選定預約寵物</label>
+                            <div><div class="appointment-search-controls"><input type="search" id="appointmentPetSearch" aria-label="搜尋預約寵物" placeholder="例如 money 林，或電話、新／舊病歷號" autocomplete="off" oninput="invalidateAppointmentPetSearch()" onkeydown="onAppointmentPetSearchKey(event)"><button type="button" onclick="searchAppointmentPets()">搜尋</button><button type="button" class="btn-secondary" id="appointmentPetSearchClear" onclick="clearAppointmentPetSearch()">清空</button></div><p id="appointmentPetChosen" role="status" style="font-size:11px;color:#6b825f;margin-top:8px">尚未選定寵物。</p><div id="appointmentPetResults" class="appointment-pet-results" hidden=""></div></div><select id="appointmentPetSelect" hidden=""><option value="">-- 請搜尋並選擇寵物 --</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label>診別時段</label>
+                            <select id="appointmentSession">
+                                <option value="上午診" selected="">🌅 上午診 (Morning)</option>
+                                <option value="下午診">☀️ 下午診 (Afternoon)</option>
+                                <option value="夜診">🌙 夜診 (Evening)</option>
+                            </select>
+                        </div>
+                        <select id="appointmentDoctor" hidden aria-hidden="true"><option value="">不指定／由現場接診</option></select><p class="form-group" style="font-size:.85rem;color:#64748b">先完成掛號／報到，再從候診卡指定醫師。</p>
+                        <div class="form-group span-2"><label>來院目的</label><select id="appointmentVisitPurposeV74"><option>看診</option><option>疫苗</option><option>回診</option><option>檢查</option><option>拿藥</option><option>急診</option><option>住院</option><option>手術</option><option>諮詢</option></select></div><div class="form-group span-2"><label>初始狀態</label><select id="appointmentStatusSelect"><option value="已預約" selected="">已預約（未報到）</option><option value="候診中">候診中</option></select></div>
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-top: 15px;">
+                        <button id="saveAppointmentBtn" onclick="saveAppointment()">建立預約</button>
+                        <button id="cancelEditAppointmentBtn" class="btn-secondary" style="display:none;" onclick="cancelEditAppointment()">取消修改</button>
+                    </div>
+                </details></div><aside class="journal-schedule"><div class="journal-home-heading"><h2>今天的約定</h2><small>飼主和我們約好的時間</small></div><div class="journal-schedule-toggle"><button type="button" id="journalScheduleToday" onclick="setJournalScheduleMode(false)" aria-pressed="true">今天</button><button type="button" id="journalScheduleFuture" onclick="setJournalScheduleMode(true)" aria-pressed="false">接下來</button></div><div id="journalScheduleRows"><p class="journal-empty">等待載入預約…</p></div><p class="journal-memo">今日小提醒<br>讓飼主安心，也讓毛孩舒服一點。</p></aside></div>
+                
+                
+                
+
+                <details class="card" id="appointmentHistoryPanel" ontoggle="if(this.open) loadAppointmentHistory('all')">
+                    <summary style="cursor:pointer; font-weight:bold; font-size:1.1rem; color:#334155; padding:4px 0;">預約歷史紀錄（點此展開／收合）</summary>
+                    <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+                        <span style="color:#64748b; font-size:0.85rem;">顯示最近 200 筆，可切換狀態</span>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button class="btn-secondary" style="padding:4px 10px; font-size:0.8rem;" onclick="loadAppointmentHistory('all')">全部紀錄</button>
+                            <button class="btn-secondary" style="padding:4px 10px; font-size:0.8rem;" onclick="loadAppointmentHistory('已取消')">已取消</button>
+                            <button class="btn-secondary" style="padding:4px 10px; font-size:0.8rem;" onclick="loadAppointmentHistory('已完成')">已完成</button>
+                        </div>
+                    </div>
+                    <table>
+                        <thead><tr><th>預約日期</th><th>寵物</th><th>飼主</th><th>診別 / 醫師</th><th>狀態</th><th>取消原因</th></tr></thead>
+                        <tbody id="appointmentHistoryBody">
+                            <tr><td colspan="6" style="text-align:center; color:#64748b;">點擊上方標題展開歷史紀錄</td></tr>
+                        </tbody>
+                    </table>
+                </details>
+            </div>{% endverbatim %}
