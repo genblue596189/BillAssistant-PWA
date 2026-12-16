@@ -1,5 +1,5 @@
-const CACHE='bill-assistant-v3.7';
-const FILES=['./','./index.html','./jsQR.js','./app.js','./manifest.json','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(FILES.map(p=>new Request(p,{cache:'reload'})));await self.skipWaiting()})()));
+const CACHE='bill-assistant-v3.8';
+const FILES=['./','./index.html','./jsQR.js','./app.js'];
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(FILES.map(p=>new Request(p,{cache:'reload'})));await Promise.allSettled(['./manifest.json','./icon-192.png','./icon-512.png'].map(path=>c.add(path)));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await Promise.all((await caches.keys()).filter(k=>k.startsWith('bill-assistant-')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const response=await fetch(r,{cache:'no-cache'});if(response.ok){await c.put(r,response.clone());return response}return (await c.match(r))||response}catch(err){const saved=await c.match(r);if(saved)return saved;if(r.mode==='navigate'){const page=await c.match('./index.html');if(page)return page}throw err}})())});
